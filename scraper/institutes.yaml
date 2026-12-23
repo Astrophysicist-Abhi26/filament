@@ -14,7 +14,7 @@ sources:
     keep_untagged: true
     exclude: "administrat|assistant hindi|purchase|personnel|receptionist|xerox|creche|personal assistant"
     min_expected: 0
-    verified: "2026-12 — page read; postdoc, project and trainee notices with deadlines"
+    verified: "no — page read in Dec 2026, but its security certificate comes from an authority missing from the standard trust list, so it is not read until that changes. IUCAA posts still arrive through the ASI register"
   - name: NCRA-TIFR Pune, postdoctoral fellowships
     url: https://www.ncra.tifr.res.in/jobs/academic/pdf
     group: India

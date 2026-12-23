@@ -12,7 +12,7 @@ site, and `python scraper/doctor.py --probe <slug>` finds a company's right job 
 | Source | Read as | Status | Notes |
 |---|---|---|---|
 | [Astronomical Society of India job register](https://astron-soc.in/list-of-jobs) | job table | confirmed | 2026-12 — table read live (title, category, posted, deadline); six openings |
-| [IUCAA Pune, opportunities](https://www.iucaa.in/en/opportunities) | notice page | confirmed | 2026-12 — page read; postdoc, project and trainee notices with deadlines |
+| [IUCAA Pune, opportunities](https://www.iucaa.in/en/opportunities) | notice page | to confirm | no — page read in Dec 2026, but its security certificate comes from an authority missing from the standard trust list, so it is not read until that changes. IUCAA posts still arrive through the ASI register |
 | [NCRA-TIFR Pune, postdoctoral fellowships](https://www.ncra.tifr.res.in/jobs/academic/pdf) | notice page | confirmed | 2026-12 — page read; the yearly round closes on 31 October, so it is empty until the next one |
 | [IIA Bengaluru, job openings](https://www.iiap.res.in/iia_jobs/) | notice page | confirmed | 2026-12 — page read; only office posts open in December. The fellowship rounds are under Programmes |
 | [RRI Bengaluru, openings](https://www.rri.res.in/careers/regular-other-openings) | notice page | confirmed | 2026-12 — table read (description, group, last date); quantum and office posts are left out |
@@ -91,8 +91,8 @@ site, and `python scraper/doctor.py --probe <slug>` finds a company's right job 
 
 | Source | Read as | Status | Notes |
 |---|---|---|---|
-| [IUCAA events](https://www.iucaa.in/en/other-info/9-upcoming-events-at-iucaa) | notice page | confirmed | 2026-12 — runs daily in Event Horizon 2.0 |
-| [IUCAA-sponsored events across India](https://www.iucaa.in/en/iucaa-events/events-outside-iucaa) | notice page | confirmed | 2026-12 — runs daily in Event Horizon 2.0 |
+| [IUCAA events](https://www.iucaa.in/en/other-info/9-upcoming-events-at-iucaa) | notice page | to confirm | no — same certificate problem as the IUCAA jobs page |
+| [IUCAA-sponsored events across India](https://www.iucaa.in/en/iucaa-events/events-outside-iucaa) | notice page | to confirm | no — same certificate problem as the IUCAA jobs page |
 | [Astronomical Society of India](https://www.astron-soc.in/announcement) | notice page | partly confirmed | partly — works on most days in Event Horizon 2.0 |
 | [ICTS Bengaluru programmes](https://www.icts.res.in/current-and-upcoming-events) | notice page | confirmed | 2026-12 — runs daily in Event Horizon 2.0 |
 | [IIA meetings](https://events.iiap.res.in/category/3/events.ics) | iCal feed | confirmed | 2026-12 — runs daily in Event Horizon 2.0 |

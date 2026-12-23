@@ -14,7 +14,7 @@ pycparser==3.0
 pygments==2.21.0
 pytest==9.2.0
 python-dateutil==4.0.0
-pyyaml==6.0.4
+pyyaml==6.0.5
 requests==2.34.2
 soupsieve==3.0.3
 typing-extensions==4.16.0

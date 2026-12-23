@@ -200,25 +200,25 @@ def repaired_bundle(host):
         from cryptography.x509.verification import PolicyBuilder, Store
         name, _, port = host.partition(":")
         leaf = cert = x509.load_pem_x509_certificate(ssl.get_server_certificate((name, int(port or 443)), timeout=CONNECT_TIMEOUT).encode())
-        extra = []
-        for _step in range(3):
+        extra, todo = [], [cert]
+        while todo and len(extra) < 12:                  # authorities may publish several cross-signed versions: collect them all
+            cert = todo.pop(0)
             try:
                 aia = cert.extensions.get_extension_for_class(x509.AuthorityInformationAccess).value
             except x509.ExtensionNotFound:
-                break
-            where = next((d.access_location.value for d in aia if d.access_method == x509.AuthorityInformationAccessOID.CA_ISSUERS), None)
-            if not where:
-                break
-            raw = HTTP.get(where, timeout=(CONNECT_TIMEOUT, 15)).content
-            found = _read_certificates(raw)
-            nxt = next((c for c in found if c.subject == cert.issuer), None)
-            if nxt is None or nxt.issuer == nxt.subject:
-                break
-            cert = nxt
-            extra.append(cert)
+                continue
+            for where in [d.access_location.value for d in aia if d.access_method == x509.AuthorityInformationAccessOID.CA_ISSUERS]:
+                for c in _read_certificates(HTTP.get(where, timeout=(CONNECT_TIMEOUT, 15)).content):
+                    if c.issuer != c.subject and c not in extra:
+                        extra.append(c)
+                        todo.append(c)
         with open(certifi.where(), "rb") as fh:
             roots = fh.read()
-        PolicyBuilder().store(Store(x509.load_pem_x509_certificates(roots))).build_server_verifier(x509.DNSName(name)).verify(leaf, extra)
+        try:
+            PolicyBuilder().store(Store(x509.load_pem_x509_certificates(roots))).build_server_verifier(x509.DNSName(name)).verify(leaf, extra)
+        except Exception as e:                           # noqa: BLE001 - name the authorities, so the cause can be read in the log
+            raise ValueError(f"{type(e).__name__}; {name} is signed by {leaf.issuer.rfc4514_string()}, valid to {leaf.not_valid_after_utc:%Y-%m-%d}; "
+                             f"found {[c.issuer.rfc4514_string() for c in extra]}") from e
         with tempfile.NamedTemporaryFile(suffix=".pem", delete=False) as out:
             out.write(roots + b"\n" + b"".join(c.public_bytes(Encoding.PEM) for c in extra))
         _CHAINS[host] = out.name
@@ -245,7 +245,7 @@ def get(url, feed=False, headers=None, **kw):
         try:
             bundle = repaired_bundle(host)
         except Exception as why:                         # noqa: BLE001 - keep the original error, say why the repair failed
-            raise requests.exceptions.SSLError(f"certificate not trusted, and its chain could not be completed ({type(why).__name__}: {str(why)[:120]})") from e
+            raise requests.exceptions.SSLError(f"certificate not trusted, and its chain could not be completed ({type(why).__name__}: {str(why)[:600]})") from e
         r = HTTP.get(url, headers=headers, timeout=timeout, verify=bundle, **kw)
     return _finish(r)
 

@@ -3,7 +3,7 @@
 Postdocs, short research visits, events and AI openings for Riya, who studies X-ray emission from galaxy clusters.
 
 Galaxy clusters grow where cosmic filaments meet, fed by whatever flows in along them. This site does the same with
-opportunities: every morning a GitHub Action reads 46 public sources, keeps the astronomy, ranks it for her and publishes the page.
+opportunities: every morning a GitHub Action reads 45 public sources, keeps the astronomy, ranks it for her and publishes the page.
 
 | Tab | What it shows |
 |---|---|

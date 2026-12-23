@@ -32,7 +32,6 @@ site, and `python scraper/doctor.py --probe <slug>` finds a company's right job 
 
 | Source | Read as | Status | Notes |
 |---|---|---|---|
-| [EURAXESS, astronomy](https://euraxess.ec.europa.eu/jobs/search?f%5B0%5D=job_research_field%3A34) | EURAXESS search pages | confirmed | The site's own filter returned every job on 23 Dec 2026, so Filament reads the newest pages and keeps astronomy itself. 2026-12 — field id 34 (astronomy) read from the live search form |
 | [Max Planck Society](https://www.mpg.de/feeds/jobs.rss) | RSS feed | confirmed | 2026-11 — used every day by Chrysalis |
 | [jobs.ac.uk, physics and astronomy](https://www.jobs.ac.uk/search/astronomy) | job-link page | to confirm | no — job-link pattern known, these list pages not tested |
 

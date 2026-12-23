@@ -31,8 +31,8 @@ Open the **Sources** tab. Green is fine. Amber "unconfirmed address failing" mea
 ESO workshops, jobs.ac.uk, some AI lab boards. Find the right address, change the YAML entry, and check it with
 `python scraper/doctor.py --only "<name>"`.
 
-EURAXESS ignored its own field filter on 23 December 2026 and returned every job. Filament reads the newest pages and keeps the astronomy ones, so
-some older European posts can be missed until EURAXESS repairs it.
+AAS, EURAXESS, Academic Positions, LinkedIn and X are not read automatically: they forbid or refuse it. The *Search elsewhere* tab opens them.
+Worth a look by hand once a week, AAS above all. Pin a good find with **Add an opening or event**.
 
 ## 3. On her phone
 

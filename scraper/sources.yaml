@@ -7,8 +7,8 @@
 # topics    given to postings whose text names no field (only for boards that carry astronomy alone)
 
 #
-# Left out on purpose: the AAS Job Register (its terms of use forbid automated copying and re-posting), Academic Positions (refuses
-# automated readers), LinkedIn and X. The "Search elsewhere" tab links to them instead. Good AAS adverts can be pinned in watchlist.yaml.
+# Left out on purpose: the AAS Job Register (its terms of use forbid automated copying and re-posting), EURAXESS and Academic Positions
+# (both refuse automated readers), LinkedIn and X. The "Search elsewhere" tab links to them instead. Good AAS adverts can be pinned in watchlist.yaml.
 
 sources:
 - name: Astronomical Society of India job register
@@ -40,16 +40,6 @@ sources:
   url: https://academicjobsonline.org/ajo/Astronomy%20and%20Astrophysics
   min_expected: 10
   verified: 2026-12 — list format read live
-- name: EURAXESS, astronomy
-  type: euraxess
-  group: Europe
-  urls:
-  - https://euraxess.ec.europa.eu/jobs/search?f%5B0%5D=job_research_field%3A34
-  max_pages: 40
-  budget_s: 420
-  min_expected: 10
-  verified: 2026-12 — field id 34 (astronomy) read from the live search form
-  note: The site's own filter returned every job on 23 Dec 2026, so Filament reads the newest pages and keeps astronomy itself.
 - name: Max Planck Society
   type: rss
   parser: mpg

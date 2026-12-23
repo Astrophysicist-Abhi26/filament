@@ -6,6 +6,7 @@ import pytest
 from cryptography import x509
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import ec
+from cryptography.hazmat.primitives.serialization import pkcs7
 from cryptography.x509.oid import AuthorityInformationAccessOID as AIA, ExtendedKeyUsageOID, NameOID
 
 import common as C
@@ -51,6 +52,10 @@ def test_missing_intermediate_is_fetched_but_must_lead_to_a_trusted_root(tmp_pat
     monkeypatch.setattr(ssl, "get_server_certificate", lambda *a, **k: leaf[0].public_bytes(pem).decode())
     monkeypatch.setattr(C.HTTP, "get", lambda url, **k: type("R", (), {"content": inter[0].public_bytes(serialization.Encoding.DER)})())
     C._CHAINS.clear()
+    assert open(C.repaired_bundle("www.example.org"), "rb").read().count(b"BEGIN CERTIFICATE") == 2
+    C._CHAINS.clear()
+    p7 = pkcs7.serialize_certificates([root[0], inter[0]], serialization.Encoding.DER)              # some authorities pack several together
+    monkeypatch.setattr(C.HTTP, "get", lambda url, **k: type("R", (), {"content": p7})())
     assert open(C.repaired_bundle("www.example.org"), "rb").read().count(b"BEGIN CERTIFICATE") == 2
     C._CHAINS.clear()
     with pytest.raises(Exception):

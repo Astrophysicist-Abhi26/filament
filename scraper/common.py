@@ -174,6 +174,18 @@ def _finish(r):
 _CHAINS = {}
 
 
+def _read_certificates(raw):
+    """A certificate file as authorities publish them: PEM, plain DER, or a PKCS #7 package of several."""
+    from cryptography import x509
+    from cryptography.hazmat.primitives.serialization import pkcs7
+    if b"-----BEGIN CERTIFICATE" in raw:
+        return x509.load_pem_x509_certificates(raw)
+    try:
+        return [x509.load_der_x509_certificate(raw)]
+    except ValueError:
+        return pkcs7.load_pem_pkcs7_certificates(raw) if b"-----BEGIN" in raw else pkcs7.load_der_pkcs7_certificates(raw)
+
+
 def repaired_bundle(host):
     """Some institute servers forget to send their intermediate certificate. Browsers fetch it from the address printed in the
     server's own certificate; so does this. The finished chain must still lead to a trusted root and match the host name,
@@ -198,9 +210,11 @@ def repaired_bundle(host):
             if not where:
                 break
             raw = HTTP.get(where, timeout=(CONNECT_TIMEOUT, 15)).content
-            cert = x509.load_pem_x509_certificate(raw) if b"-----BEGIN" in raw else x509.load_der_x509_certificate(raw)
-            if cert.issuer == cert.subject:
+            found = _read_certificates(raw)
+            nxt = next((c for c in found if c.subject == cert.issuer), None)
+            if nxt is None or nxt.issuer == nxt.subject:
                 break
+            cert = nxt
             extra.append(cert)
         with open(certifi.where(), "rb") as fh:
             roots = fh.read()

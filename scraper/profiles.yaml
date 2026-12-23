@@ -1,0 +1,115 @@
+# Ranking profiles: one shared database of openings and events, ranked differently per profile.
+# The formula is at the top of scraper/profiles.py and mirrored in docs/score.js.
+# interests: taxonomy node -> weight 0-100 or a level name; the MOST SPECIFIC node listed wins.
+#   top 100 · very_high 85 · high 70 · medium 45 · low 20 · none 0 · avoid -40
+# now: bonus when a current PhD student can take it up.  short: bonus when it lasts a year or less.
+
+default: riya
+
+profiles:
+  riya:
+    label: "Riya: X-ray clusters first, all astronomy welcome"
+    blurb: >-
+      Galaxy clusters and X-ray astronomy lead; galaxy dynamics, galactic centres, AGN, radio and cosmology follow closely.
+      Everything a PhD student can take up now gets a lift, and no part of astronomy is hidden.
+    interests: &riya
+      clusters: top
+      xray: 78
+      xray.data: 95
+      xray.gc: 84
+      xray.agn: 78
+      galaxies: 64
+      galaxies.dynamics: 76
+      galaxies.env: 82
+      galaxies.evolution: 66
+      cosmo: 50
+      cosmo.lss: 55
+      cosmo.lensing: 52
+      cosmo.cmb: 48
+      radio: 58
+      radio.eor: 48
+      ml: 40
+      ml.astro: 72
+      ml.stats: 46
+      inst: 32
+      stars: 24
+      stars.planets: 12
+      stars.solar: 14
+      astro: 44
+    cross_field: 0.22
+    kinds: {visit: 16, postdoc: 10, fellowship: 12, project: 8, scientist: 0, other: -4,
+            school: 14, workshop: 10, conference: 8, programme: 8, talk: -6}
+    works: {data: 8, ml: 4, theory: -2, instrument: -8}
+    regions: {india: 8, europe: 8, north-america: 5, asia-pacific: 6, remote: 6, latin-america: 2, middle-east: 2, africa: 3}
+    now: 14
+    short: 6
+    senior: -22
+    needs_phd: -4
+    visa: {sponsors: 4, no-sponsorship: -25}
+    cv: 24
+    search: &search
+      terms: ["postdoc galaxy clusters", "postdoc X-ray astronomy", "intracluster medium postdoc", "high energy astrophysics postdoc",
+              "visiting PhD student astrophysics", "astronomy research internship", "galaxy evolution postdoc", "machine learning astronomy", "AI for science fellowship"]
+      places: ["Europe", "India", "Germany", "Netherlands", "Italy", "United Kingdom", "United States", "Japan", "Remote"]
+
+  during-phd:
+    label: "During the PhD: visits, schools, short projects"
+    blurb: Only what fits before the thesis is done rises to the top, such as visits of a few months, schools, workshops and travel fellowships.
+    interests: *riya
+    cross_field: 0.22
+    kinds: {visit: 34, project: 10, fellowship: 8, postdoc: -30, scientist: -35, other: -15, school: 26, workshop: 18, conference: 8, programme: 14, talk: -4}
+    regions: {india: 8, europe: 8, north-america: 6, asia-pacific: 6, remote: 8}
+    now: 26
+    short: 12
+    senior: -30
+    needs_phd: -30
+    cv: 18
+    search: *search
+
+  postdoc:
+    label: "Postdocs and prize fellowships first"
+    blurb: For the year you graduate. Postdocs and independent fellowships lead, with cluster and X-ray groups on top.
+    interests: *riya
+    cross_field: 0.22
+    kinds: {postdoc: 28, fellowship: 26, scientist: 4, project: -5, visit: -5, other: -5, conference: 6, workshop: 6, school: 0, programme: 4, talk: -8}
+    works: {data: 8, ml: 4, theory: -2, instrument: -8}
+    regions: {india: 8, europe: 8, north-america: 6, asia-pacific: 6}
+    senior: -18
+    visa: {sponsors: 4, no-sponsorship: -25}
+    cv: 26
+    search: *search
+
+  clusters-only:
+    label: "Strictly clusters and X-ray"
+    blurb: Only galaxy clusters, hot gas and X-ray astronomy score well. Everything else sinks.
+    interests: {clusters: top, xray.data: 90, xray.gc: 60, xray.agn: 40, xray: 30, galaxies.env: 50, cosmo.cmb: 15, astro: 5}
+    cross_field: 0.1
+    kinds: {postdoc: 10, fellowship: 8, visit: 14, project: 8, school: 10, workshop: 12, conference: 10}
+    now: 8
+    senior: -20
+    cv: 26
+
+  ai-ml:
+    label: "AI and machine learning"
+    blurb: Machine learning for astronomy first, then AI schools, AI-for-science fellowships and AI-lab programmes that take physicists.
+    interests: {ml.astro: top, ml.general: 78, ml.stats: 74, ml.software: 55, clusters: 60, xray: 48, galaxies: 45, cosmo: 48, radio: 42, stars: 25, inst: 15, astro: 28}
+    cross_field: 0.35
+    kinds: {fellowship: 18, visit: 22, postdoc: 10, project: 8, scientist: 0, school: 24, workshop: 14, conference: 6, programme: 16, talk: -4}
+    sectors: {ai: 16, industry: 4}
+    works: {ml: 16}
+    now: 14
+    senior: -25
+    cv: 8
+    search:
+      terms: ["AI for science fellowship", "machine learning astronomy postdoc", "AI residency physics", "research intern machine learning PhD", "simulation based inference postdoc"]
+      places: ["Remote", "Bengaluru", "Europe", "London", "United States"]
+
+  explore:
+    label: "Explore all of astronomy"
+    blurb: Every field counts about the same, for browsing beyond your own topic.
+    interests: {clusters: 70, xray: 70, galaxies: 70, cosmo: 68, radio: 68, stars: 64, ml: 55, inst: 50, astro: 58}
+    cross_field: 0.2
+    kinds: {postdoc: 8, fellowship: 10, visit: 14, project: 8, school: 12, workshop: 10, conference: 8, programme: 8, talk: -4}
+    now: 8
+    senior: -15
+    cv: 4

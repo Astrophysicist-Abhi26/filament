@@ -1,0 +1,9 @@
+# Filament: who this site is for and which position types it keeps.
+title: Filament
+person: Riya                  # first name only, because the site is public
+first_name: Riya
+tagline: Postdocs, short research visits, events and AI openings for X-ray and galaxy-cluster astronomy
+cv: cv/riya.txt
+portrait: riya.svg          # cartoon avatar in docs/, drawn by tools/make_art.py; leave empty to show the X-ray cluster alone
+# Position types thrown away before ranking. Allowed: postdoc, fellowship, visit, project, scientist, other, phd, faculty
+drop_kinds: [phd, faculty]

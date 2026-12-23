@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filament is offline</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#140a35;color:#f1f4ff;font-family:system-ui,sans-serif;text-align:center;padding:24px}
+.dish{width:120px;height:120px;border-radius:50%;margin:0 auto 22px;background:radial-gradient(circle,#fff3c4,#ff5ca8 35%,#5a3fd0 70%,#140a35)}
+p{margin:0 auto;color:#a0abce;max-width:30ch;line-height:1.5}
+button{margin-top:18px;background:#ffd447;color:#1b0d35;border:0;border-radius:999px;padding:12px 22px;font-size:16px;font-weight:700}
+</style></head>
+<body><main><div class="dish"></div><h1 style="margin:0 0 8px;font-size:24px">No connection</h1>
+<p>Filament needs the internet the first time it opens. After that, the last openings and events stay readable offline.</p>
+<button onclick="window.AndroidBridge ? AndroidBridge.goHome() : location.reload()">Try again</button></main></body></html>

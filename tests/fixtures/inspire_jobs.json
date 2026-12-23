@@ -1,0 +1,416 @@
+{
+"hits": {
+"hits": [
+{
+"id": "3221095",
+"created": "2026-11-02T10:00:00+00:00",
+"metadata": {
+"control_number": 3221095,
+"institutions": [
+{
+"value": "Kyoto U. (main)"
+}
+],
+"arxiv_categories": [
+"astro-ph"
+],
+"deadline_date": "2026-12-23",
+"regions": [
+"Asia"
+],
+"ranks": [
+"POSTDOC"
+],
+"position": "Postdoctoral Position based on Grant-in-Aid for Scientific Research (A) \"Physics of black hole envelopes and high-energy astrophysics\""
+}
+},
+{
+"id": "3227319",
+"created": "2026-11-12T10:00:00+00:00",
+"metadata": {
+"control_number": 3227319,
+"institutions": [
+{
+"value": "IFPU, Trieste"
+},
+{
+"value": "SISSA, Trieste"
+}
+],
+"arxiv_categories": [
+"astro-ph",
+"gr-qc"
+],
+"deadline_date": "2026-12-23",
+"regions": [
+"Europe"
+],
+"ranks": [
+"POSTDOC"
+],
+"position": "Postdoctoral IFPU Fellowship"
+}
+},
+{
+"id": "3171411",
+"created": "2026-06-23T10:00:00+00:00",
+"metadata": {
+"control_number": 3171411,
+"institutions": [
+{
+"value": "Purple Mountain Observ."
+}
+],
+"arxiv_categories": [
+"astro-ph"
+],
+"deadline_date": "2026-12-25",
+"regions": [
+"Asia"
+],
+"ranks": [
+"POSTDOC"
+],
+"position": "Postdoctoral Position in Dark Matter Physics and Computational Astrophysics"
+}
+},
+{
+"id": "3232712",
+"created": "2026-11-24T10:00:00+00:00",
+"metadata": {
+"control_number": 3232712,
+"institutions": [
+{
+"value": "U. Chicago (main)"
+}
+],
+"arxiv_categories": [
+"astro-ph"
+],
+"deadline_date": "2026-12-28",
+"regions": [
+"North America"
+],
+"ranks": [
+"OTHER"
+],
+"position": "Research Scientist in Astronomy & Astrophysics"
+}
+},
+{
+"id": "3227544",
+"created": "2026-11-12T10:00:00+00:00",
+"metadata": {
+"control_number": 3227544,
+"institutions": [
+{
+"value": "Basel U. (main)"
+}
+],
+"arxiv_categories": [
+"hep-ph",
+"astro-ph"
+],
+"deadline_date": "2026-12-30",
+"regions": [
+"Europe"
+],
+"ranks": [
+"POSTDOC"
+],
+"position": "Two Postdoctoral Positions in Theoretical Particle Physics and Cosmology"
+}
+},
+{
+"id": "3220858",
+"created": "2026-10-31T10:00:00+00:00",
+"metadata": {
+"control_number": 3220858,
+"institutions": [
+{
+"value": "Hong Kong, City U."
+}
+],
+"arxiv_categories": [
+"astro-ph",
+"hep-ph"
+],
+"deadline_date": "2026-12-31",
+"regions": [
+"Asia"
+],
+"ranks": [
+"POSTDOC"
+],
+"position": "Postdoctoral Position in Theoretical Astrophysics and Particle Phenomenology"
+}
+},
+{
+"id": "3225407",
+"created": "2026-11-06T10:00:00+00:00",
+"metadata": {
+"control_number": 3225407,
+"institutions": [
+{
+"value": "Rio de Janeiro, CBPF"
+}
+],
+"arxiv_categories": [
+"astro-ph",
+"gr-qc"
+],
+"deadline_date": "2026-12-31",
+"regions": [
+"South America"
+],
+"ranks": [
+"POSTDOC"
+],
+"position": "Postdoctoral Positions in the Cosmology Group"
+}
+},
+{
+"id": "3226869",
+"created": "2026-11-11T10:00:00+00:00",
+"metadata": {
+"control_number": 3226869,
+"institutions": [
+{
+"value": "KEK, Tsukuba"
+},
+{
+"value": "QUP, Tsukuba"
+}
+],
+"arxiv_categories": [
+"hep-ex",
+"astro-ph"
+],
+"deadline_date": "2026-12-31",
+"regions": [
+"Asia"
+],
+"ranks": [
+"POSTDOC"
+],
+"position": "QUP Postdoctoral Fellows in Experimental Physics"
+}
+},
+{
+"id": "3229806",
+"created": "2026-11-17T10:00:00+00:00",
+"metadata": {
+"control_number": 3229806,
+"institutions": [
+{
+"value": "U. Hawaii (main)"
+}
+],
+"arxiv_categories": [
+"astro-ph"
+],
+"deadline_date": "2026-12-31",
+"regions": [
+"North America"
+],
+"ranks": [
+"POSTDOC"
+],
+"position": "Postdoctoral Opportunity – Space Radiation Instrumentation"
+}
+},
+{
+"id": "3239309",
+"created": "2026-12-08T10:00:00+00:00",
+"metadata": {
+"control_number": 3239309,
+"institutions": [
+{
+"value": "Nordita"
+}
+],
+"arxiv_categories": [
+"astro-ph"
+],
+"deadline_date": "2026-12-31",
+"regions": [
+"Europe"
+],
+"ranks": [
+"POSTDOC"
+],
+"position": "Postdoctoral Fellow in primordial magnetic field evolution"
+}
+},
+{
+"id": "3239308",
+"created": "2026-12-08T10:00:00+00:00",
+"metadata": {
+"control_number": 3239308,
+"institutions": [
+{
+"value": "University of Lancashire"
+}
+],
+"arxiv_categories": [
+"astro-ph"
+],
+"deadline_date": "2027-01-03",
+"regions": [
+"Europe"
+],
+"ranks": [
+"PHD"
+],
+"position": "PhD Studentship: Understanding the Largest Structures in the Universe"
+}
+},
+{
+"id": "3226834",
+"created": "2026-11-10T10:00:00+00:00",
+"metadata": {
+"control_number": 3226834,
+"institutions": [
+{
+"value": "U. Sheffield (main)"
+}
+],
+"arxiv_categories": [
+"astro-ph"
+],
+"deadline_date": "2027-01-01",
+"regions": [
+"Europe"
+],
+"ranks": [
+"PHD"
+],
+"position": "Fully Funded 4-Year PhD Studentship in Cosmology, Particle Theory, AI, and Beyond"
+}
+},
+{
+"id": "3228596",
+"created": "2026-11-15T10:00:00+00:00",
+"metadata": {
+"control_number": 3228596,
+"institutions": [
+{
+"value": "U. Tokyo (main)"
+}
+],
+"arxiv_categories": [
+"gr-qc",
+"astro-ph"
+],
+"deadline_date": "2027-01-04",
+"regions": [
+"Asia"
+],
+"ranks": [
+"POSTDOC"
+],
+"position": "a few fixed-term positions (Project Researcher and Project Assistant Professor)"
+}
+},
+{
+"id": "3233734",
+"created": "2026-11-25T10:00:00+00:00",
+"metadata": {
+"control_number": 3233734,
+"institutions": [
+{
+"value": "Canterbury U."
+}
+],
+"arxiv_categories": [
+"astro-ph"
+],
+"deadline_date": "2027-01-05",
+"regions": [
+"Australasia"
+],
+"ranks": [
+"POSTDOC"
+],
+"position": "Elaine P. Snowden Fellowship in Astronomy/Astrophysics"
+}
+},
+{
+"id": "3229578",
+"created": "2026-11-17T10:00:00+00:00",
+"metadata": {
+"control_number": 3229578,
+"institutions": [
+{
+"value": "U. Bologna (main)"
+},
+{
+"value": "INFN, Bologna"
+}
+],
+"arxiv_categories": [
+"hep-ph",
+"astro-ph"
+],
+"deadline_date": "2027-01-06",
+"regions": [
+"Europe"
+],
+"ranks": [
+"POSTDOC"
+],
+"position": "Postdoc positions in theoretical astroparticle physics"
+}
+},
+{
+"id": "3236641",
+"created": "2026-12-02T10:00:00+00:00",
+"metadata": {
+"control_number": 3236641,
+"institutions": [
+{
+"value": "Tech. U., Munich (main)"
+}
+],
+"arxiv_categories": [
+"hep-ph",
+"astro-ph"
+],
+"deadline_date": "2027-01-07",
+"regions": [
+"Europe"
+],
+"ranks": [
+"POSTDOC"
+],
+"position": "Postdoctoral Positions in Theoretical Particle Physics and Particle Cosmology"
+}
+},
+{
+"id": "3174989",
+"created": "2026-06-30T10:00:00+00:00",
+"metadata": {
+"control_number": 3174989,
+"institutions": [
+{
+"value": "Argonne (main)"
+}
+],
+"arxiv_categories": [
+"astro-ph",
+"hep-ex"
+],
+"deadline_date": "2026-12-31",
+"regions": [
+"North America"
+],
+"ranks": [
+"SENIOR"
+],
+"position": "Director of High Energy Physics Division, Argonne National Laboratory"
+}
+}
+],
+"total": 17
+}
+}

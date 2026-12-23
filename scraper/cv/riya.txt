@@ -1,0 +1,11 @@
+Research area used to compare postings with her work. Replace this text with her real CV summary any time:
+the closer it is to how she describes herself, the better the "similar to the CV" points become.
+
+PhD researcher working on X-ray emission from galaxy clusters. Imaging and spectral analysis with XMM-Newton and
+Chandra data. Galaxy clusters, intracluster medium, hot gas, thermal bremsstrahlung, X-ray surface brightness,
+temperature and metallicity, X-ray spectroscopy, spectral fitting, XSPEC, SAS, CIAO, EPIC, ACIS, background modelling,
+binning, cluster mergers, shocks, cold fronts, cool cores, AGN feedback, X-ray cavities, scaling relations, cluster masses.
+Nearby interests: galaxy dynamics, galaxy groups, circumgalactic medium, hot gas in galaxies, X-ray emission from
+galactic centres, supernova remnants, active galactic nuclei, high-energy astrophysics, radio halos and relics,
+low-frequency radio observations with GMRT, multiwavelength analysis, eROSITA, XRISM, NuSTAR, AstroSat, Sunyaev-Zel'dovich effect,
+large-scale structure. Machine learning, statistics and Python for astronomical data analysis.

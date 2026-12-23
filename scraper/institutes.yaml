@@ -1,0 +1,86 @@
+# Filament: Indian institute notice pages, read by the generic extractor (sources_web.py).
+# An item is kept when a link and its block look like a job notice and, usually, carry a date.
+# keep_untagged keeps notices that do not name a field (small astronomy institutes).
+# Test:  python scraper/doctor.py --only IUCAA
+
+sources:
+  - name: IUCAA Pune, opportunities
+    url: https://www.iucaa.in/en/opportunities
+    group: India
+    org: Inter-University Centre for Astronomy and Astrophysics (IUCAA)
+    location: Pune, India
+    country: IN
+    topics: [astro.general]
+    keep_untagged: true
+    exclude: "administrat|assistant hindi|purchase|personnel|receptionist|xerox|creche|personal assistant"
+    min_expected: 0
+    verified: "2026-12 — page read; postdoc, project and trainee notices with deadlines"
+  - name: NCRA-TIFR Pune, postdoctoral fellowships
+    url: https://www.ncra.tifr.res.in/jobs/academic/pdf
+    group: India
+    org: National Centre for Radio Astrophysics (NCRA-TIFR)
+    location: Pune, India
+    country: IN
+    topics: [radio.obs]
+    keep_untagged: true
+    href_filter: "/opportunities/"
+    page_deadline: true
+    min_expected: 0
+    verified: "2026-12 — page read; rounds close on 30 April and 31 October, so it is empty between rounds"
+  - name: IIA Bengaluru, job openings
+    url: https://www.iiap.res.in/iia_jobs/
+    group: India
+    org: Indian Institute of Astrophysics (IIA)
+    location: Bengaluru, India
+    country: IN
+    topics: [astro.general]
+    keep_untagged: true
+    insecure_ok: true
+    exclude: "clerk|driver|security|canteen|administrat|tender|accounts|consultant|communicator|officer|library|medical|hindi|ERP|civil"
+    min_expected: 0
+    verified: "2026-12 — page read; only office posts open in December. The fellowship rounds are under Programmes"
+  - name: RRI Bengaluru, openings
+    url: https://www.rri.res.in/careers/regular-other-openings
+    group: India
+    org: Raman Research Institute (RRI)
+    location: Bengaluru, India
+    country: IN
+    topics: [astro.general]
+    keep_untagged: true
+    exclude: "clerk|driver|security|canteen|administrat|tender|accounts|consultant|communicator|officer|library|medical|hindi|ERP|civil|\\bSCM\\b|QuIC|quantum|\\bLAMP\\b|soft matter|electronics"
+    min_expected: 0
+    verified: "2026-12 — table read (description, group, last date); quantum and office posts are left out"
+  - name: ARIES Nainital, announcements
+    url: https://aries.res.in/announcement
+    group: India
+    org: Aryabhatta Research Institute of Observational Sciences (ARIES)
+    location: Nainital, India
+    country: IN
+    topics: [astro.general]
+    include: "post-?doc|project|research|fellow|JRF|SRF|trainee|intern|visiting"
+    keep_untagged: true
+    min_expected: 0
+    verified: "partly — board read every day by Event Horizon 2.0 for its meetings"
+  - name: IISc Bengaluru, contract and project staff
+    url: https://www.iisc.ac.in/careers/contract-project-staff
+    group: India
+    org: Indian Institute of Science (IISc)
+    location: Bengaluru, India
+    country: IN
+    title_cells: 2
+    skip_if: "\\bClosed\\b"
+    min_expected: 0
+    verified: "2026-11 — used every day by Chrysalis; only astronomy posts are kept here"
+  - name: PRL Ahmedabad, advertisements
+    url: https://www.prl.res.in/prl-eng/advertisement
+    group: India
+    org: Physical Research Laboratory (PRL)
+    location: Ahmedabad, India
+    country: IN
+    topics: [astro.general]
+    keep_untagged: true
+    href_filter: "websitedocs/"
+    url_date_days: 60
+    exclude: "clerk|driver|security|canteen|administrat|tender|accounts|consultant|communicator|officer|library|medical|hindi|ERP|civil|GMDC|homeopath|allopath|skill test|result|shortlist"
+    min_expected: 0
+    verified: "2026-12 — page read; it gives no closing dates, so only notices from the last 60 days are kept"

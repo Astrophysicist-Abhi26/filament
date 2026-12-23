@@ -1,0 +1,29 @@
+# Positions you want pinned on the site (always shown). Faster alternative: the "Add" link in the footer.
+#
+# positions:
+#   - title: Postdoc in X-ray spectroscopy of clusters
+#     url: https://example.org/jobs/123
+#     org: Example University
+#     location: Leiden, Netherlands
+#     deadline: 2027-01-15
+#     kind: postdoc          # postdoc | fellowship | visit | project | scientist
+#     notes: Seen in a mailing list
+positions:
+  - title: Postdoctoral Associate – Observations of Galaxy Clusters
+    url: https://aas.org/jobregister/ad/ad2973be
+    org: University of Arkansas
+    location: Fayetteville, AR, United States
+    deadline: 2027-01-16
+    kind: postdoc
+    notes: >-
+      High-energy astrophysics with a focus on high-resolution XRISM spectra of galaxy clusters: gas motions, thermodynamics and
+      chemical enrichment of the intracluster medium, X-ray data reduction and spectral modelling. Close to your own field.
+  - title: 4MOST Postdoctoral Fellow (f/m/d)
+    url: https://aas.org/jobregister/ad/202d613f
+    org: Max Planck Institute for Extraterrestrial Physics (MPE)
+    location: Garching near Munich, Germany
+    deadline: 2027-01-15
+    kind: postdoc
+    notes: >-
+      Survey operations plus research. One of the two science surveys follows up galaxy clusters found in X-rays by eROSITA, the other AGN.
+      Two years, possibly a third. Read the advert for the full conditions.

@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+node_modules/
+.DS_Store
+# docs/jobs.json in the repository is only the first snapshot; the daily run publishes its own and commits nothing
+notify/
+scraper/cache/*.json
+
+# Android build output
+android/.gradle/
+android/app/build/
+android/build/

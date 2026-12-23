@@ -1,0 +1,41 @@
+name: Add an opening or event
+description: Put something you found (a mailing list, LinkedIn, a group's web page) on the site.
+title: "[Add] "
+labels: [add-position]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        It appears on the site a few minutes after you submit and stays until you close this issue.
+  - type: input
+    id: title
+    attributes: {label: Title}
+    validations: {required: true}
+  - type: input
+    id: url
+    attributes: {label: Link, placeholder: "https://"}
+    validations: {required: true}
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Type
+      options: [Postdoc, Fellowship, Visit / internship / traineeship, Project post (JRF or assistant), Scientist, "Event (conference, workshop, school, seminar)"]
+    validations: {required: true}
+  - type: input
+    id: org
+    attributes: {label: Organisation}
+  - type: input
+    id: location
+    attributes: {label: Location, placeholder: "City, Country"}
+  - type: input
+    id: deadline
+    attributes: {label: Deadline, placeholder: "YYYY-MM-DD"}
+  - type: input
+    id: start
+    attributes: {label: Start date (events), placeholder: "YYYY-MM-DD"}
+  - type: input
+    id: end
+    attributes: {label: End date (events), placeholder: "YYYY-MM-DD"}
+  - type: textarea
+    id: notes
+    attributes: {label: Notes, description: "Who posted it, what to stress, contact person."}

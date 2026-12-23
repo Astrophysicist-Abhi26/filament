@@ -1,0 +1,138 @@
+# Filament: where events come from, and meetings added by hand.
+#
+# kind  heasarc | cadc | inspire | researchseminars | ml_schools | ical | google_calendar | indico | listing
+# declared: [astrophysics]   everything here is astronomy, so untagged events are kept too
+# Test one source:  python scraper/doctor.py --only HEASARC
+
+sources:
+  - {name: HEASARC high-energy meetings, kind: heasarc, group: "Events · astronomy", url: "https://heasarc.gsfc.nasa.gov/docs/heasarc/meetings.html",
+     declared: [astrophysics], min_expected: 5, verified: "2026-12 — 19 meetings read from the live page"}
+  - {name: CADC international astronomy meetings, kind: cadc, group: "Events · astronomy", url: "https://www.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/en/meetings/",
+     declared: [astrophysics], min_expected: 40, verified: "2026-12 — 129 events a day in Event Horizon 2.0"}
+  - {name: INSPIRE conferences, kind: inspire, group: "Events · astronomy", url: "https://inspirehep.net/conferences", min_expected: 40,
+     verified: "2026-12 — 176 events a day in Event Horizon 2.0"}
+  - {name: Indico Global, kind: indico, group: "Events · astronomy", base: "https://indico.global", url: "https://indico.global", location: see event, min_expected: 20,
+     verified: "2026-12 — 233 events a day in Event Horizon 2.0"}
+  - {name: ICTP Trieste, kind: indico, group: "Events · astronomy", base: "https://indico.ictp.it", url: "https://indico.ictp.it", location: "ICTP, Trieste, Italy", min_expected: 10,
+     verified: "2026-12 — runs daily in Event Horizon 2.0"}
+  - {name: Astronomy talks online (researchseminars.org), kind: researchseminars, group: "Events · talks", url: "https://researchseminars.org", min_expected: 0,
+     verified: "2026-12 — runs daily in Event Horizon 2.0"}
+  - {name: IUCAA events, kind: listing, group: "Events · India", url: "https://www.iucaa.in/en/other-info/9-upcoming-events-at-iucaa", location: "IUCAA, Pune, India",
+     declared: [astrophysics], min_expected: 0, verified: "2026-12 — runs daily in Event Horizon 2.0"}
+  - {name: IUCAA-sponsored events across India, kind: listing, group: "Events · India", url: "https://www.iucaa.in/en/iucaa-events/events-outside-iucaa", location: India,
+     declared: [astrophysics], min_expected: 0, verified: "2026-12 — runs daily in Event Horizon 2.0"}
+  - {name: Astronomical Society of India, kind: listing, group: "Events · India", url: "https://www.astron-soc.in/announcement", location: India,
+     declared: [astrophysics], min_expected: 0, verified: "partly — works on most days in Event Horizon 2.0"}
+  - {name: ICTS Bengaluru programmes, kind: listing, group: "Events · India", url: "https://www.icts.res.in/current-and-upcoming-events", location: "ICTS, Bengaluru, India",
+     href_filter: "/(program|discussion-meeting|event|lectures|school|summer-course)/", min_expected: 0, verified: "2026-12 — runs daily in Event Horizon 2.0"}
+  - {name: IIA meetings, kind: ical, group: "Events · India", url: "https://events.iiap.res.in/category/3/events.ics", page: "https://events.iiap.res.in/category/3/",
+     location: "Indian Institute of Astrophysics, Bengaluru, India", insecure_ok: true, declared: [astrophysics], min_expected: 0, verified: "2026-12 — runs daily in Event Horizon 2.0"}
+  - {name: IIA seminars, kind: ical, group: "Events · talks", url: "https://events.iiap.res.in/category/6/events.ics", page: "https://events.iiap.res.in/category/6/", type: seminar,
+     location: "Indian Institute of Astrophysics, Bengaluru, India", insecure_ok: true, declared: [astrophysics], min_expected: 0, verified: "2026-12 — runs daily in Event Horizon 2.0"}
+  - {name: TIFR astronomy seminars, kind: google_calendar, group: "Events · talks", calendar: bsnfr66t6k67q6iefp9tf39c4g@group.calendar.google.com, type: seminar,
+     url: "https://www.tifr.res.in/~daa/events_scheduled.html", location: "TIFR, Mumbai, India", declared: [astrophysics], min_expected: 0, verified: "2026-12 — runs daily in Event Horizon 2.0"}
+  - {name: TIFR SciTalks, kind: indico, group: "Events · talks", base: "https://scitalks.tifr.res.in", url: "https://scitalks.tifr.res.in", location: "TIFR, Mumbai, India",
+     exclude: "thesis defen[cs]e|synopsis|\\bviva\\b", min_expected: 0, verified: "2026-12 — runs daily in Event Horizon 2.0"}
+  - {name: RRI meetings, kind: listing, group: "Events · India", url: "https://www.rri.res.in/meetings", href_filter: "/meetings/", location: "Raman Research Institute, Bengaluru, India",
+     min_expected: 0, verified: "2026-12 — runs daily in Event Horizon 2.0"}
+  - {name: NCRA-TIFR meetings and schools, kind: indico, group: "Events · India", base: "https://conf1.ncra.tifr.res.in", url: "https://conf1.ncra.tifr.res.in", location: "NCRA-TIFR, Pune, India",
+     insecure_ok: true, declared: [astrophysics], min_expected: 0, verified: "partly — the server often refuses GitHub's machines"}
+  - {name: ARIES meetings, kind: listing, group: "Events · India", url: "https://aries.res.in/announcement", location: "ARIES, Nainital, India", include: "symposi|conference|workshop|school|meeting|IAUS|training",
+     declared: [astrophysics], min_expected: 0, verified: "2026-12 — runs daily in Event Horizon 2.0"}
+  - {name: IIT Indore events, kind: listing, group: "Events · India", url: "https://www.iiti.ac.in/home/more_events", location: "IIT Indore, Indore, India",
+     exclude: "certificate|AICTE|\\bQIP\\b", min_expected: 0, verified: "2026-12 — runs daily in Event Horizon 2.0"}
+  - {name: ESO workshops, kind: listing, group: "Events · astronomy", url: "https://www.eso.org/sci/meetings/garching.html", location: "ESO, Garching, Germany", declared: [astrophysics],
+     min_expected: 0, verified: "no — page pattern not tested live"}
+  - {name: Sexten Center for Astrophysics, kind: listing, group: "Events · astronomy", url: "https://www.sexten-cfa.eu/upcoming-events/", location: "Sexten, Italy", href_filter: "/event/",
+     declared: [astrophysics], min_expected: 0, verified: "partly — event pages (/event/...) seen in Dec 2026, the list page not tested"}
+  - {name: Machine-learning summer and winter schools, kind: ml_schools, group: "Events · AI", url: "https://raw.githubusercontent.com/sshkhr/awesome-mlss/master/site/_data/summerschools.yml",
+     min_expected: 0, verified: "2026-12 — runs daily in Event Horizon 2.0"}
+
+# Meetings added by hand: always shown, near the top. type: conference | workshop | school | talk | programme
+# "checked" says when the dates were last read on the official page.
+curated:
+  - title: XRISM 2027, 2nd International Conference
+    type: conference
+    url: https://sites.lsa.umich.edu/xrism2027/
+    location: Detroit, MI, USA
+    start: 2027-06-01
+    end: 2027-06-04
+    deadline: 2027-02-05
+    deadline_label: Abstracts (talks and posters)
+    why: The best single match for X-ray cluster work next year.
+    notes: X-ray astronomy with XRISM, including galaxy clusters and the intracluster medium. Abstract deadline 5 February 2027.
+    checked: 2026-12-23
+  - title: CL2027, a workshop on galaxy clusters
+    type: workshop
+    url: https://sites.google.com/view/cl2027tohoku
+    location: Sendai, Japan
+    start: 2027-05-10
+    end: 2027-05-14
+    deadline: 2027-01-15
+    deadline_label: Full registration
+    why: A whole week on galaxy clusters only.
+    notes: Workshop on galaxy clusters at Tohoku University.
+    checked: 2026-12-23
+  - title: 4th XRISM Community Workshop
+    type: workshop
+    url: https://heasarc.gsfc.nasa.gov/docs/xrism/
+    location: College Park, MD, USA and online
+    online: true
+    start: 2027-02-22
+    end: 2027-02-24
+    why: Free training in XRISM data analysis, and it can be joined online.
+    notes: X-ray data analysis techniques and proposal preparation for XRISM Cycle 4, with galaxy clusters among the science cases.
+    checked: 2026-12-23
+  - title: "mm Universe 2027: observing the Universe at millimetre wavelengths"
+    type: conference
+    url: https://lpsc-indico.in2p3.fr/event/4364/
+    location: Grenoble, France
+    start: 2027-06-07
+    end: 2027-06-11
+    deadline: 2027-01-10
+    deadline_label: Abstracts
+    why: Cluster physics with SZ, X-ray and optical data together. Attendance is listed as by invitation, so write to the organisers first.
+    notes: Galaxy clusters through the Sunyaev-Zel'dovich effect with X-ray data, CMB and millimetre astronomy. The fee is 300 euros.
+    checked: 2026-12-23
+  - title: IAU XXXIII General Assembly, with a symposium on intracluster light
+    type: conference
+    url: https://www.iau.org
+    location: Rome, Italy
+    start: 2027-08-10
+    end: 2027-08-19
+    deadline: 2027-01-15
+    deadline_label: Abstracts and travel grants
+    why: Travel grants close on the same day as abstracts.
+    notes: Astronomy, all fields. One symposium covers intracluster light in galaxy clusters.
+    checked: 2026-12-23
+  - title: AI in Astrophysics and Cosmology
+    type: programme
+    url: https://www.icts.res.in/program/AIAstro2027
+    location: ICTS, Bengaluru, India
+    start: 2027-03-29
+    end: 2027-04-09
+    deadline: 2027-01-15
+    deadline_label: Applications
+    why: Two weeks of machine learning for astronomy, in India.
+    notes: ICTS programme on machine learning for astronomy and cosmology.
+    checked: 2026-12-23
+  - title: Annual meeting of the Astronomical Society of India (ASI 2027)
+    type: conference
+    url: https://astron-soc.in/asi2027/
+    location: Varanasi, India
+    start: 2027-02-12
+    end: 2027-02-16
+    why: Abstracts have closed, but you can still attend. Early registration ends on 23 December.
+    notes: Astronomy in India, all fields.
+    checked: 2026-12-23
+  - title: Metals in the Universe
+    type: conference
+    url: https://indico.global/event/18989/
+    location: Tokyo, Japan
+    start: 2027-12-14
+    end: 2027-12-16
+    deadline: 2027-06-30
+    deadline_label: Abstracts
+    why: Metal enrichment, including the hot gas in clusters.
+    notes: Chemical enrichment from stars to galaxy clusters and the intracluster medium.
+    checked: 2026-12-23

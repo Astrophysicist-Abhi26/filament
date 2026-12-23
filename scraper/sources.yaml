@@ -1,0 +1,116 @@
+# Filament: job boards and feeds. One entry = one source = one line in the site's "Sources" tab.
+# Institute notice pages are in institutes.yaml, AI labs in companies.yaml, events in events.yaml.
+#
+# type      aas | asi | inspire_jobs | ajo | euraxess | rss (parser: madgex | mpg | hyperspace | labelled | generic) | links
+# verified  how / when the page was confirmed. "no" = follows the board's documented pattern but was not tested live:
+#           if it fails, the Sources tab shows it amber (not red) and `python scraper/doctor.py` tells you more.
+# topics    given to postings whose text names no field (only for boards that carry astronomy alone)
+
+sources:
+- name: AAS Job Register
+  type: aas
+  group: Astronomy job boards
+  url: https://aas.org/jobregister
+  topics: [astro.general]
+  min_expected: 40
+  verified: 2026-12 — six category tables read from the live page (title, institution, location, posted, deadline)
+- name: Astronomical Society of India job register
+  type: asi
+  group: India
+  url: https://astron-soc.in/list-of-jobs
+  country: IN
+  topics: [astro.general]
+  min_expected: 2
+  verified: 2026-12 — table read live (title, category, posted, deadline); six openings
+- name: INSPIRE jobs (astrophysics)
+  type: inspire_jobs
+  group: Astronomy job boards
+  url: https://inspirehep.net/jobs
+  topics: [astro.general]
+  min_expected: 40
+  verified: 2026-12 — JSON API answered with 122 open astro-ph jobs
+- name: HyperSpace@GU (gravity and cosmology)
+  type: rss
+  parser: hyperspace
+  group: Astronomy job boards
+  url: https://hyperspace.uni-frankfurt.de/category/jobs/feed/
+  topics: [astro.general]
+  min_expected: 5
+  verified: 2026-12 — feed read live, newest entry one day old
+- name: AcademicJobsOnline, astronomy and astrophysics
+  type: ajo
+  group: Astronomy job boards
+  url: https://academicjobsonline.org/ajo/Astronomy%20and%20Astrophysics
+  min_expected: 10
+  verified: 2026-12 — list format read live
+- name: EURAXESS, astronomy
+  type: euraxess
+  group: Europe
+  urls:
+  - https://euraxess.ec.europa.eu/jobs/search?f%5B0%5D=job_research_field%3A34
+  max_pages: 40
+  budget_s: 420
+  min_expected: 10
+  verified: 2026-12 — field id 34 (astronomy) read from the live search form
+  note: The site's own filter returned every job on 23 Dec 2026, so Filament reads the newest pages and keeps astronomy itself.
+- name: Max Planck Society
+  type: rss
+  parser: mpg
+  group: Europe
+  url: https://www.mpg.de/feeds/jobs.rss
+  country: DE
+  min_expected: 3
+  verified: 2026-11 — used every day by Chrysalis
+- name: Nature Careers, astronomy
+  type: rss
+  parser: madgex
+  group: Global
+  url: https://www.nature.com/naturecareers/jobsrss/?keywords={q}
+  queries: [astrophysics, astronomy, X-ray astronomy, cosmology postdoc, machine learning astronomy]
+  min_expected: 3
+  verified: 2026-11 — feed used every day by Chrysalis; the queries are new
+- name: Times Higher Education, astronomy
+  type: rss
+  parser: madgex
+  group: Global
+  url: https://www.timeshighereducation.com/unijobs/jobsrss/?keywords={q}
+  queries: [astrophysics, astronomy, cosmology]
+  min_expected: 1
+  verified: 2026-11 — feed used every day by Chrysalis; the queries are new
+- name: Science Careers, astronomy
+  type: rss
+  parser: madgex
+  group: Global
+  url: https://jobs.sciencecareers.org/jobsrss/?keywords={q}
+  queries: [astrophysics, astronomy, cosmology]
+  min_expected: 1
+  verified: 2026-11 — feed used every day by Chrysalis; the queries are new
+- name: jobs.ac.uk, physics and astronomy
+  type: links
+  group: Europe
+  urls:
+  - https://www.jobs.ac.uk/search/astronomy
+  - https://www.jobs.ac.uk/search/physics-and-astronomy
+  href: jobs\.ac\.uk/job/[A-Z0-9]+/
+  country: GB
+  min_expected: 1
+  verified: no — job-link pattern known, these list pages not tested
+- name: Academic Positions, astrophysics
+  type: links
+  group: Europe
+  urls:
+  - https://academicpositions.com/jobs/field/astrophysics
+  - https://academicpositions.com/jobs/field/astronomy
+  href: /ad/[^/]+/\d{4}/[^/]+/\d+
+  org_from_href: /ad/([^/]+)/
+  min_expected: 1
+  verified: partly — link pattern used every day by Chrysalis; the astronomy pages follow it
+- name: ESO recruitment portal
+  type: links
+  group: Agencies & observatories
+  url: https://recruitment.eso.org/
+  href: recruitment\.eso\.org/jobs/\d{4}_\d+
+  org: European Southern Observatory
+  topics: [astro.general]
+  min_expected: 1
+  verified: partly — job pages (/jobs/2026_0055) seen live in Dec 2026

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Filament · openings and events for Riya</title>
+<meta name="description" content="Postdocs, short research visits, events and AI openings for X-ray and galaxy-cluster astronomy, collected every morning.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#140a35">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="web" aria-hidden="true"></canvas>
+<canvas id="burst" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a class="brand" href="./" aria-label="Filament home"><img src="icon.svg" alt="" width="38" height="38"><span class="wordmark">Filament</span></a>
+  <div class="controls">
+    <label class="profile"><span>Rank for</span> <select id="profile" aria-label="Ranking profile"></select></label>
+    <button id="tune-btn" class="btn ghost" aria-expanded="false" aria-controls="tune">Tune</button>
+    <button id="theme-btn" class="btn ghost icon" aria-label="Change theme">◐</button>
+    <a id="appbtn" class="btn" href="#" hidden>Android app</a>
+  </div>
+</header>
+
+<div id="tune" class="tune" hidden>
+  <div class="tune-head"><b>Tune this ranking</b> <span class="muted">Saved in this browser only.</span>
+    <button class="link" id="tune-reset">Reset</button> <button class="link" id="tune-close">Close</button></div>
+  <div id="tune-body"></div>
+</div>
+
+<section class="hero" aria-label="Today for Riya">
+  <div class="hero-text">
+    <h1 id="hello">Hello, Riya!</h1>
+    <p id="today" class="today">Opening the shutter…</p>
+    <div id="discs" class="discs" role="group" aria-label="Quick searches"></div>
+    <p id="status" class="status"></p>
+  </div>
+  <figure class="cluster">
+    <div class="sky">
+      <canvas id="xray" width="880" height="880" aria-hidden="true"></canvas>
+      <button id="portrait" type="button" aria-label="Riya's avatar. Tap for a one-liner."><img src="riya.svg" width="440" height="440" alt="Cartoon of an astronomer with long dark hair, a raised eyebrow and a confident grin, in a hot pink bomber jacket, making a V sign under a glowing photon"></button>
+    </div>
+    <p id="quip" class="quip" aria-live="polite"></p>
+    <figcaption>X-ray emission from galaxy clusters<small id="counts" class="muted"></small></figcaption>
+  </figure>
+</section>
+
+<section class="next" aria-labelledby="next-h"><h2 id="next-h">Next deadlines</h2><div id="next"></div></section>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" data-tab="postdocs">Postdocs</button>
+  <button role="tab" data-tab="visits">Visits &amp; projects</button>
+  <button role="tab" data-tab="events">Events</button>
+  <button role="tab" data-tab="ai">AI &amp; ML</button>
+  <button role="tab" data-tab="programmes">Programmes</button>
+  <button role="tab" data-tab="tracker">My tracker <span id="tcount" class="count"></span></button>
+  <button role="tab" data-tab="search">Search elsewhere</button>
+  <button role="tab" data-tab="sources">Sources</button>
+</nav>
+
+<main>
+  <section id="view-positions" class="view">
+    <aside id="filters" class="filters" aria-label="Filters"></aside>
+    <div class="results">
+      <h2 id="listhead"></h2>
+      <p id="listsub" class="muted"></p>
+      <div class="toolbar">
+        <input id="q" type="search" placeholder="Search title, institute, place or topic" aria-label="Search openings">
+        <select id="sort" aria-label="Sort by">
+          <option value="match">Best match</option><option value="deadline">Deadline soonest</option>
+          <option value="newest">Newest</option><option value="org">Institute A–Z</option>
+        </select>
+        <button id="ftoggle" class="btn ghost" aria-controls="filters">Filters</button>
+      </div>
+      <p id="count" aria-live="polite"></p>
+      <div id="list"></div>
+      <button id="more" class="btn ghost" hidden>Show more</button>
+      <div id="extra"></div>
+    </div>
+  </section>
+
+  <section id="view-events" class="view" hidden>
+    <h2>Conferences, workshops, schools and talks</h2>
+    <div class="toolbar">
+      <input id="eq" type="search" placeholder="Search events" aria-label="Search events">
+      <select id="esort" aria-label="Sort events by"><option value="date">By date</option><option value="match">Best match</option><option value="deadline">Deadline soonest</option></select>
+    </div>
+    <div id="echips" class="chips" role="group" aria-label="Event filters"></div>
+    <p id="ecount" aria-live="polite"></p>
+    <div id="events"></div>
+  </section>
+
+  <section id="view-tracker" class="view" hidden>
+    <h2>My tracker</h2>
+    <p class="muted">Kept on this device only. Nothing is uploaded. “Export backup” keeps a copy or moves it to another device.</p>
+    <div class="row">
+      <button class="btn" id="ics">Add deadlines to my calendar</button>
+      <button class="btn ghost" id="export">Export backup</button>
+      <label class="btn ghost">Import backup <input type="file" id="import" accept="application/json,.json" hidden></label>
+    </div>
+    <div id="board" class="board"></div>
+    <form id="add-form" class="panel">
+      <h3>Add something by hand</h3>
+      <div class="grid2">
+        <label>Title <input name="title" required></label>
+        <label>Link <input name="url" type="url" placeholder="https://"></label>
+        <label>Institute <input name="org"></label>
+        <label>Place <input name="location"></label>
+        <label>Deadline <input name="deadline" type="date"></label>
+        <label>Notes <input name="notes"></label>
+      </div>
+      <button class="btn" type="submit">Add to tracker</button>
+      <p class="muted">To put it on the site itself, use <a id="addpos-link" href="#">Add an opening or event</a> on GitHub.</p>
+    </form>
+  </section>
+
+  <section id="view-programmes" class="view" hidden><div id="programmes"></div></section>
+  <section id="view-search" class="view" hidden><div id="search"></div></section>
+  <section id="view-sources" class="view" hidden><div id="sources"></div></section>
+</main>
+
+<section class="bench" aria-labelledby="bench-h">
+  <div class="bench-text">
+    <h2 id="bench-h">Does the bin size depend on the telescope?</h2>
+    <p>Here is a simulated 6 keV cluster around its iron line. Change the bins and the detector, and watch when the line survives.</p>
+    <div class="seg" role="group" aria-label="Detector">
+      <button data-det="ccd" aria-pressed="true">XMM EPIC <small>about 150 eV</small></button>
+      <button data-det="cal" aria-pressed="false">XRISM Resolve <small>about 5 eV</small></button>
+    </div>
+    <label class="slider">Bin size <output id="binout">50 eV</output>
+      <input id="bin" type="range" min="0" max="100" value="58" aria-label="Bin size"></label>
+    <p id="verdict" class="verdict" aria-live="polite"></p>
+  </div>
+  <canvas id="spec" role="img" aria-label="Simulated X-ray spectrum of a galaxy cluster between 6 and 7.4 keV"></canvas>
+</section>
+
+<footer>
+  <p>Galaxy clusters grow where cosmic filaments meet, fed by whatever flows in along them. This page tries to do the same with opportunities.
+  It reads public adverts and calendars every morning and respects each site’s robots.txt. Always check the details on the original page.</p>
+  <p>Made for Riya by her friend Abhishek.</p>
+  <nav><a id="repo-link" href="https://github.com/">How it works</a><a id="addpos-foot" href="#">Add an opening or event</a><a id="app-link" href="#">Android app</a></nav>
+</footer>
+<script src="score.js"></script>
+<script src="sky.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

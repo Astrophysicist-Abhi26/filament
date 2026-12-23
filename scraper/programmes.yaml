@@ -1,0 +1,317 @@
+# Standing programmes worth applying to directly. Shown in the "Programmes" tab; visits also appear beside the live ones.
+#   kind      visit (weeks to a year, during the PhD) | fellowship (after the PhD) | ai | travel
+#   windows   [{label, opens, deadline, checked}] only when the date was read on an official page
+#   verified  true when the page and summary were checked. Everything else links to the official page and says so.
+programmes:
+# ── visits during the PhD ──────────────────────────────────────────────────
+- id: eso-chile
+  kind: visit
+  name: ESO Chile Early-Career Scientific Visitor Programme
+  funder: European Southern Observatory, Santiago
+  region: latin-america
+  length: 1 to 4 months
+  url: https://eso.org/sci/activities/santiago/personnel/ecsvp.html
+  who: PhD students in astronomy and postdocs up to three years after the PhD. No nationality is excluded in principle, although some countries are
+    given preference and India is not among them. Pays a fixed living allowance, plus travel for visits longer than a month.
+  fit: Exactly the three-to-four-month kind of stay. An ESO host has to support it, so write to one before applying.
+  now: true
+  windows: [{label: Visits from 1 May 2027, deadline: 2027-01-15, checked: 2026-12-23}]
+  verified: true
+- id: esa-arvp
+  kind: visit
+  name: ESA Archival Research Visitor Programme
+  funder: European Space Agency, ESAC (Madrid) or ESTEC (Noordwijk)
+  region: europe
+  length: 1 to 3 months
+  url: https://www.cosmos.esa.int/web/esdc/visitor-programme
+  who: Scientists at any level, with PhD students encouraged. Meant mainly for institutes in ESA member and cooperating states, but some calls also
+    considered strong applications from elsewhere. Ask arvp@cosmos.esa.int first.
+  fit: XMM-Newton archive work next to the people who run XMM-Newton. The autumn call closed on 31 October 2026; the last two spring calls closed on 30 April.
+  now: true
+  verified: true
+- id: sao-predoc
+  kind: visit
+  name: SAO Predoctoral Program
+  funder: Center for Astrophysics | Harvard & Smithsonian
+  region: north-america
+  length: 6 months or more
+  url: https://cfa.harvard.edu/opportunities/graduate-undergraduate-programs/predoctoral-program
+  who: Full-time PhD students of any nationality doing part of the thesis with an SAO scientist. Funding comes from the home institute or from the SAO advisor.
+  fit: The home of the Chandra X-ray Center. The first step is an SAO advisor who wants to work with you.
+  now: true
+  windows: [{label: Spring round, deadline: 2027-05-01, checked: 2026-12-23}]
+  verified: true
+- id: eso-studentship
+  kind: visit
+  name: ESO Studentship Programme
+  funder: European Southern Observatory, Garching
+  region: europe
+  length: 1 to 2 years
+  url: https://recruitment.eso.org/
+  who: Students enrolled in a PhD in astronomy, co-supervised by an ESO astronomer. Calls open twice a year, usually with April and October deadlines.
+  fit: The last call closed on 20 October 2026. Contact an ESO supervisor before the April one.
+  now: true
+  verified: true
+- id: si-predoc
+  kind: visit
+  name: Smithsonian Institution Predoctoral Fellowships
+  funder: Smithsonian Institution
+  region: north-america
+  length: 3 to 12 months
+  url: https://fellowships.si.edu
+  who: PhD candidates who have finished everything except the thesis, for research at a Smithsonian unit, including the Astrophysical Observatory.
+  fit: The 2026 round closed on 15 October. The next one should open in the summer of 2027.
+  now: true
+  verified: true
+- id: esa-faculty
+  kind: visit
+  name: ESA Space Science Faculty collaboration visits
+  funder: European Space Agency
+  region: europe
+  length: Short visits
+  url: https://www.cosmos.esa.int/web/space-science-faculty/opportunities/visiting
+  who: Visitors with an ESA faculty host at ESAC, ESTEC or STScI. ESA may cover travel, lodging and meals.
+  fit: A light route to a few weeks with an XMM-Newton scientist.
+  now: true
+  verified: true
+- id: ovdf
+  kind: visit
+  name: Overseas Visiting Doctoral Fellowship (OVDF)
+  funder: Anusandhan National Research Foundation (ANRF, formerly SERB)
+  region: india
+  length: Up to 12 months abroad
+  url: https://anrfonline.in/ANRF/ovdf?HomePage=New
+  who: Full-time PhD students at Indian institutions who hold an invitation from a university or institute abroad.
+  fit: Indian money for a stay abroad. Calls are irregular, so check whether one is open before planning around it.
+  now: true
+  verified: true
+- id: raman-charpak
+  kind: visit
+  name: Raman-Charpak Fellowship
+  funder: IFCPAR / CEFIPRA
+  region: europe
+  url: https://www.cefipra.org
+  who: PhD students in India who want to spend part of the thesis in a French laboratory. Check the current call and dates.
+  fit: France has strong X-ray cluster groups, for example at CEA Saclay and IRAP Toulouse.
+  now: true
+  verified: false
+- id: daad-research
+  kind: visit
+  name: DAAD Research Grants in Germany
+  funder: German Academic Exchange Service (DAAD)
+  region: europe
+  url: https://www.daad.in
+  who: Doctoral students and young researchers. There are short-term and longer versions with separate rules and dates.
+  fit: Munich (MPE, eROSITA) and Bonn are natural hosts for cluster work.
+  now: true
+  verified: false
+- id: fulbright
+  kind: visit
+  name: Fulbright-Nehru Doctoral Research Fellowships
+  funder: USIEF
+  region: north-america
+  url: https://www.usief.org.in
+  who: PhD students registered at an Indian institution, for a research stay at a US university. Check eligibility and the yearly deadline.
+  fit: Could fund a stay with a Chandra or XRISM group.
+  now: true
+  verified: false
+# ── AI and machine learning ────────────────────────────────────────────────
+- id: kaai
+  kind: ai
+  name: Keystone Astronomy & AI (KAAI) visiting fellows
+  funder: McWilliams Center, Carnegie Mellon University
+  region: north-america
+  length: One month
+  url: https://www.cmu.edu/astro-cosmology/research/simons-kaai-fellows/index.html
+  who: Visiting fellowships where astronomy, machine learning and statistics meet, with a mentor from each side. Check who can apply and the next round.
+  fit: A short, serious introduction to ML on astronomical data.
+  now: true
+  verified: true
+- id: icts-ai
+  kind: ai
+  name: AI in Astrophysics and Cosmology (ICTS programme)
+  funder: ICTS-TIFR, Bengaluru
+  region: india
+  length: 2 weeks
+  url: https://www.icts.res.in/program/AIAstro2027
+  who: Researchers and PhD students. Selected participants from India usually receive local support, so check the page.
+  fit: The nearest place to learn machine learning for astronomy properly.
+  now: true
+  windows: [{label: Applications, deadline: 2027-01-15, checked: 2026-12-23}]
+  verified: true
+- id: anthropic-fellows
+  kind: ai
+  name: Anthropic Fellows Program
+  funder: Anthropic
+  region: global
+  url: https://www.anthropic.com/careers
+  who: Full-time AI research with mentorship for people from technical fields. Check the open cohort, the place and the work-permit rules.
+  fit: Strong Python and careful inference matter more than an AI degree.
+  verified: false
+- id: deepmind-student
+  kind: ai
+  name: Google DeepMind Student Researcher programme
+  funder: Google DeepMind
+  region: global
+  url: https://deepmind.google/about/careers/
+  who: Current students, usually PhD level, working on a research project for a few months.
+  fit: Fits a PhD student with solid machine-learning work to show.
+  now: true
+  verified: false
+- id: schmidt-ai
+  kind: ai
+  name: Schmidt AI in Science Postdoctoral Fellowships
+  funder: Schmidt Sciences, run by partner universities
+  region: global
+  url: https://www.schmidtsciences.org
+  who: Postdocs in natural sciences and engineering who want to use AI. Each university runs its own call; Michigan's closed on 23 November 2026.
+  fit: For the year you graduate. Astronomers are eligible.
+  verified: true
+# ── fellowships after the PhD ──────────────────────────────────────────────
+- id: issi
+  kind: fellowship
+  name: ISSI Fellowships in Space Sciences
+  funder: International Space Science Institute, Bern
+  region: europe
+  url: https://aas.org/jobregister/ad/d9455ab1
+  who: Early-career postdoctoral researchers in the space sciences. See the advert for eligibility.
+  fit: Space-based astronomy, so X-ray work counts.
+  windows: [{label: Current call, deadline: 2027-01-31, checked: 2026-12-22}]
+  verified: true
+- id: prl-pdf
+  kind: fellowship
+  name: PRL Postdoctoral Fellowship
+  funder: Physical Research Laboratory, Ahmedabad
+  region: india
+  length: up to 2 years
+  url: https://www.prl.res.in/prl-eng/opportunities/pdf_internal_funded
+  who: Researchers up to 35 whose PhD thesis is submitted, or about to be. Two referees from outside PRL, and a proposal agreed with a PRL faculty member.
+  fit: Four rounds a year, closing at the end of February, May, August and November.
+  windows: [{label: Winter round, opens: 2026-12-01, deadline: 2027-02-28, checked: 2026-12-23}]
+  verified: true
+- id: ncra-pdf
+  kind: fellowship
+  name: NCRA-TIFR Open Postdoctoral Fellowships
+  funder: National Centre for Radio Astrophysics, Pune
+  region: india
+  length: 3 years, up to 5
+  url: https://www.ncra.tifr.res.in/jobs/academic/pdf
+  who: PhDs in any branch of astronomy, with other wavebands welcome alongside radio.
+  fit: Home of the GMRT. Radio halos and relics are the other half of the cluster story. Rounds close every 30 April and 31 October.
+  windows: [{label: Spring round, deadline: 2027-04-30, checked: 2026-12-23}]
+  verified: true
+- id: iia-pdf
+  kind: fellowship
+  name: IIA Postdoctoral Programme
+  funder: Indian Institute of Astrophysics, Bengaluru
+  region: india
+  length: 1 year with the thesis submitted, 2 to 3 years with the PhD
+  url: https://www.iiap.res.in/opportunities/pdf/
+  who: Preferably under 36. The one-year post takes people whose thesis is submitted and who are waiting for the defence.
+  fit: Rounds open in the first week of January, May and September for about a month. Preregister at least a week before the deadline.
+  verified: true
+- id: rri-pdf
+  kind: fellowship
+  name: RRI Postdoctoral Fellowships
+  funder: Raman Research Institute, Bengaluru
+  region: india
+  length: up to 3 years
+  url: https://www.rri.res.in/careers/post-doctoral-fellowships
+  who: PhDs, and people still waiting for the thesis defence, on a smaller fellowship until they finish.
+  fit: The page names no closing date. Apply through its online portal with a CV, a research summary and a plan.
+  verified: true
+- id: iucaa-pd
+  kind: fellowship
+  name: IUCAA postdoctoral positions
+  funder: IUCAA, Pune
+  region: india
+  url: https://aas.org/jobregister/ad/b6c2d79d
+  who: Recent PhDs, and usually those about to submit.
+  fit: The largest astronomy postdoc round in India, once a year.
+  windows: [{label: Current call, deadline: 2027-01-14, checked: 2026-12-22}]
+  verified: true
+- id: esa-rf
+  kind: fellowship
+  name: ESA Research Fellowships in Space Science
+  funder: European Space Agency
+  region: europe
+  url: https://www.cosmos.esa.int/web/space-science-faculty/opportunities/research-fellowships
+  who: Recent PhDs, for independent research at ESAC, ESTEC or STScI. Check the nationality rules, which matter for ESA.
+  fit: The XMM-Newton science operations centre is at ESAC.
+  verified: false
+- id: eso-fellow
+  kind: fellowship
+  name: ESO Fellowships (Garching and Chile)
+  funder: European Southern Observatory
+  region: europe
+  url: https://recruitment.eso.org/
+  who: Recent PhDs of any nationality. One round a year, usually in autumn.
+  fit: Independent research with some observatory duties.
+  verified: false
+- id: msca-pf
+  kind: fellowship
+  name: Marie Skłodowska-Curie Postdoctoral Fellowships
+  funder: European Commission
+  region: europe
+  url: https://marie-sklodowska-curie-actions.ec.europa.eu/calls/msca-postdoctoral-fellowships
+  who: Any nationality with a PhD by the deadline, moving to a host in Europe. One round a year, usually in September.
+  fit: You write the proposal with the host you choose.
+  verified: false
+- id: humboldt
+  kind: fellowship
+  name: Humboldt Research Fellowship
+  funder: Alexander von Humboldt Foundation
+  region: europe
+  url: https://www.humboldt-foundation.de
+  who: Researchers from abroad with a recent PhD, for research with a host in Germany. Applications are accepted all year.
+  fit: MPE Garching, Bonn, Hamburg and Erlangen all do cluster or X-ray work.
+  verified: false
+- id: nhfp
+  kind: fellowship
+  name: NASA Hubble Fellowship Program (Einstein, Hubble, Sagan)
+  funder: NASA / STScI
+  region: north-america
+  url: https://www.stsci.edu/stsci-research/fellowships/nasa-hubble-fellowship-program
+  who: Recent PhDs of any nationality, at a US host. One round a year, usually in autumn.
+  fit: The Einstein track is the classic route for high-energy astrophysics.
+  verified: false
+- id: jsps
+  kind: fellowship
+  name: JSPS Postdoctoral Fellowships for Research in Japan
+  funder: Japan Society for the Promotion of Science
+  region: asia-pacific
+  url: https://www.jsps.go.jp/english/e-ippan/
+  who: Recent PhDs with a Japanese host. There is a standard and a short-term version.
+  fit: Japan leads XRISM, and Tohoku, Nagoya and Tokyo have strong cluster groups.
+  verified: false
+- id: npdf
+  kind: fellowship
+  name: National Postdoctoral Fellowship (N-PDF)
+  funder: ANRF, India
+  region: india
+  url: https://anrfonline.in
+  who: Indian citizens with a PhD (or a submitted thesis), working with a mentor in India.
+  fit: Keeps you in India with a fellowship of your own.
+  verified: false
+# ── travel money ───────────────────────────────────────────────────────────
+- id: iau-travel
+  kind: travel
+  name: IAU travel grants for the 2027 General Assembly
+  funder: International Astronomical Union
+  region: global
+  url: https://www.iau.org
+  who: Participants who need support, with priority for early-career researchers and countries with fewer resources.
+  fit: The form closes with the abstracts.
+  now: true
+  windows: [{label: Rome 2027, deadline: 2027-01-15, checked: 2026-12-23}]
+  verified: true
+- id: anrf-travel
+  kind: travel
+  name: ANRF International Travel Support (ITS)
+  funder: Anusandhan National Research Foundation, India
+  region: india
+  url: https://anrfonline.in
+  who: Researchers in India presenting a paper at a conference abroad. Check the lead time before the meeting.
+  fit: Apply as soon as the XRISM or Sendai abstract is accepted.
+  now: true
+  verified: false

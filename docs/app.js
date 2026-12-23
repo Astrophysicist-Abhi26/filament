@@ -164,9 +164,19 @@
       $("#repo-link").href = gh;
       $("#addpos-link").href = $("#addpos-foot").href = gh + "/issues/new?template=add-position.yml";
       $("#appbtn").href = $("#app-link").href = gh + "/releases/latest/download/Filament.apk";
-      $("#appbtn").hidden = $("#app-link").hidden = inApp || !!d.snapshot;
+      const ua = navigator.userAgent || "", ios = /iPhone|iPad|iPod/.test(ua) || (/Mac/.test(ua) && navigator.maxTouchPoints > 1);
+      const installed = inApp || navigator.standalone === true || (window.matchMedia && matchMedia("(display-mode: standalone)").matches);
+      $("#appbtn").hidden = installed || (!ios && !!d.snapshot);
+      $("#app-link").hidden = installed || ios || !!d.snapshot; $("#ios-link").hidden = installed;
+      if (ios) { $("#appbtn").textContent = "Get the app"; $("#appbtn").href = "#"; $("#appbtn").onclick = (e) => { e.preventDefault(); iosHelp(); }; }
+      $("#ios-link").onclick = iosHelp;
     }
     renderNext();
+  }
+  function iosHelp() {
+    const d = $("#ios"), shut = () => (d.close ? d.close() : d.removeAttribute("open"));
+    $("#ios-close").onclick = shut; d.onclick = (e) => { if (e.target === d) shut(); };       // a tap outside closes it too
+    if (d.showModal) d.showModal(); else d.setAttribute("open", "");
   }
   function renderNext() {
     const items = [

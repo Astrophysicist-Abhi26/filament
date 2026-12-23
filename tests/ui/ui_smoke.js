@@ -22,6 +22,7 @@ const tab = (t) => click($(`.tabs [data-tab="${t}"]`)), cards = () => $$("#list 
 (async () => {
   await tick(60);
   ok(/Riya/.test($("#hello").textContent) && /postdocs and fellowships are open/.test($("#today").textContent), "hero greets her and sums up the day");
+  await click($("#ios-link")); ok($("#ios").hasAttribute("open") && /Add to Home Screen/.test($("#ios").textContent), "the iPhone steps open"); await click($("#ios-close")); ok(!$("#ios").hasAttribute("open"), "and close");
   ok(!$("#portrait").hidden && $("#portrait img").getAttribute("src") === "riya.svg", "her avatar is shown");
   const q0 = $("#quip").textContent; await click($("#portrait")); ok(q0 && $("#quip").textContent !== q0, "tapping the avatar changes the line");
   const n0 = cards().length;

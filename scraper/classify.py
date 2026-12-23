@@ -76,6 +76,8 @@ NOT_RESEARCH = _rx(
     r"\bsecurity engineer\b", r"\bproduct manager\b", r"\bcustomer\b", r"\bnurse\b|\bphysician\b", r"\bdriver\b|\bchef\b|\bcook\b", r"\blibrarian\b", r"\bpolicy\b",
     r"\bbusiness development\b", r"\btranslator\b", r"\bcreche\b", r"\bteaching (faculty|assistant)\b", r"\bmechanical engineer\b|\belectronics design\b|\bcivil\b",
     r"\bfield sales\b|\bsolutions architect\b", r"\bengineer trainee\b")
+# Never a research opening, whatever else the title says: outreach internships, school placements, recruitment talks
+NOT_AN_OPENING = _rx(r"\binformation session\b|\bcareers? (fair|day|event)\b|\bwebinar\b", r"\bpupils?\b|sch[uü]lerprakti", r"\bscience (presenter|communication|journalism)\b|\baudiovisual\b|\bpublic outreach\b")
 
 # ── data / theory / instrument / ML ────────────────────────────────────────
 _W = {
@@ -208,6 +210,8 @@ def visa_of(text):
 
 
 def relevant(title, topics, keep_untagged=False, ai_source=False, kind=""):
+    if NOT_AN_OPENING.search(title or ""):
+        return False
     if NOT_RESEARCH.search(title or "") and not re.search(r"scien|astro|research|observ", title or "", re.I):
         return False
     core = [t for t in topics if t not in T.CONTEXT_ONLY]

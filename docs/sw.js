@@ -1,6 +1,6 @@
 /* Filament service worker: network first, so the site is always fresh online, and the
    last good copy (page, styles, today's openings, fonts) is shown when there is no signal. */
-const CACHE = "filament-v2";
+const CACHE = "filament-v3";
 const CORE = ["./", "index.html", "style.css", "app.js", "score.js", "sky.js", "riya.svg", "icon.svg", "manifest.webmanifest"];
 
 self.addEventListener("install", (e) => {

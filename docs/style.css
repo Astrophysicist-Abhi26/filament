@@ -224,3 +224,10 @@ footer nav { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
 @media (prefers-reduced-motion: reduce) { .quip.pop { animation: none; } .job, .event, .fcard, .due-card, .btn, #portrait { transition: none; } }
 /* text that sits straight on the sky keeps a soft halo, so nothing flying past makes it hard to read */
 .today, .status, .next h2, #listsub, #count, #ecount, .view > h2, .results > h2, .cluster figcaption, footer { text-shadow: 0 0 5px var(--bg), 0 0 5px var(--bg), 0 0 10px var(--bg), 0 0 14px var(--bg); }
+
+/* how to install on an iPhone */
+#ios { max-width: min(26rem, calc(100vw - 2rem)); background: var(--panel); color: var(--ink); border: 2px solid var(--plasma); border-radius: 20px; padding: 1.3rem 1.4rem; box-shadow: 6px 6px 0 var(--drop); }
+#ios::backdrop { background: rgba(10, 4, 32, .72); }
+#ios h2 { margin: 0 0 .5rem; } #ios p { margin: .5rem 0; } #ios ol { margin: .7rem 0; padding-left: 1.4rem; display: grid; gap: .55rem; } #ios li::marker { color: var(--cream); font-weight: 800; }
+#ios .btn { width: 100%; margin-top: .5rem; justify-content: center; text-align: center; }
+footer { padding-bottom: calc(2rem + env(safe-area-inset-bottom)); }

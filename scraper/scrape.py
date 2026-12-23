@@ -25,6 +25,7 @@ import json
 import os
 import threading
 import queue
+import re
 import sys
 import time
 from collections import Counter
@@ -324,6 +325,15 @@ def detail_text(url):
     return C.clean(node.get_text(" "))[:8000]
 
 
+_LEAD_INS = re.compile(r"^(?:\s*(?:Skip to (?:main )?content|Back to (?:search results|list)|Advert\. no\. \S+|Share|Working at ESO Are you interested.{0,420}?Read more\.*))+\s*", re.I)
+
+
+def tidy_page(text, title):
+    """Drop the menu words and the repeated title in front of an advert, so its card starts with something worth reading."""
+    text = _LEAD_INS.sub("", text or "")
+    return text[len(title):].lstrip(" -–:|") if text.lower().startswith(title.lower()) else text
+
+
 def enrich(jobs):
     """Postings with only a one-line summary (EURAXESS, link boards) are read in full when
     they rank well, so wet/dry, visa and deadline can be judged. Cached between runs."""
@@ -350,7 +360,10 @@ def enrich(jobs):
                 failed += 1
             cache[j["id"]] = entry
         if entry["text"] and len(entry["text"]) > len(j.get("description") or ""):
-            j["description"] = entry["text"]
+            j["description"] = tidy_page(entry["text"], j["title"])
+            m = None if j.get("org") else re.match(r"([A-Z][^.]{4,90}?)\s+Location:\s", j["description"])
+            if m:                                                    # jobs.ac.uk: "University of X - Institute of Y Location: Z"
+                j["org"] = m.group(1).split(" - ")[0].strip()
             K.classify(j)
             if not j.get("deadline"):
                 j["deadline"] = C.deadline_from_text(entry["text"])

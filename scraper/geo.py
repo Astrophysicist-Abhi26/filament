@@ -141,7 +141,7 @@ CITIES = {
     "St Andrews": "GB", "Durham": "GB", "Dublin": "IE", "Cork": "IE", "Galway": "IE",
     # France
     "Paris": "FR", "Lyon": "FR", "Marseille": "FR", "Montpellier": "FR", "Toulouse": "FR",
-    "Strasbourg": "FR", "Grenoble": "FR", "Bordeaux": "FR", "Lille": "FR", "Nantes": "FR",
+    "Strasbourg": "FR", "Grenoble": "FR", "Annecy": "FR", "Bordeaux": "FR", "Lille": "FR", "Nantes": "FR",
     "Rennes": "FR", "Villejuif": "FR", "Gif-sur-Yvette": "FR",
     # Germany
     "Berlin": "DE", "Munich": "DE", "München": "DE", "Heidelberg": "DE", "Hamburg": "DE",
@@ -208,7 +208,7 @@ CITIES = {
     "Calgary": "CA", "Edmonton": "CA",
     # Asia-Pacific, Middle East, Africa, Latin America
     "Beijing": "CN", "Shanghai": "CN", "Shenzhen": "CN", "Suzhou": "CN", "Hangzhou": "CN",
-    "Tokyo": "JP", "Kyoto": "JP", "Osaka": "JP", "Seoul": "KR", "Melbourne": "AU",
+    "Tokyo": "JP", "Kyoto": "JP", "Tsukuba": "JP", "Osaka": "JP", "Seoul": "KR", "Melbourne": "AU",
     "Sydney": "AU", "Brisbane": "AU", "Perth": "AU", "Adelaide": "AU", "Canberra": "AU",
     "Auckland": "NZ", "Kuala Lumpur": "MY", "Bangkok": "TH", "Dhaka": "BD", "Kathmandu": "NP",
     "Doha": "QA", "Riyadh": "SA", "Jeddah": "SA", "Thuwal": "SA", "Rehovot": "IL",

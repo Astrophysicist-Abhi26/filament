@@ -36,7 +36,7 @@ Worth a look by hand once a week, AAS above all. Pin a good find with **Add an o
 
 ## 3. On her phone
 
-Open the site, tap **Android app**, download, and allow installing from the browser when Android asks. iPhone: Share → Add to Home Screen.
+Open the site, tap **Android app**, download, and allow installing from the browser when Android asks. iPhone: no `.apk` there. Tap **Get the app** on the page and follow the four steps.
 
 ## 4. Looking after it
 

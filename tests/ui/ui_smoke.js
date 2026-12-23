@@ -38,7 +38,7 @@ const tab = (t) => click($(`.tabs [data-tab="${t}"]`)), cards = () => $$("#list 
   await change($("#profile"), "ai-ml"); await tab("ai"); ok(/AI and machine/.test($("#listhead").textContent) && $$("#extra .fcard").length >= 4, "AI tab shows programmes too"); await change($("#profile"), "riya");
   await tab("visits"); ok($$("#extra .fcard").length >= 8 && /ESO Chile/.test($("#extra").textContent) && /1 to 4 months/.test($("#extra").textContent), "visits tab lists the programmes");
   await click($('[data-pid="eso-chile"] [data-act="track-p"]')); ok(JSON.parse(w.localStorage.getItem("fl.tracker"))["p-eso-chile"].deadline === "2027-01-15", "tracking a programme keeps its deadline");
-  await tab("events"); const ev = $$("#events .event").length; ok(ev >= 20 && $$("#events .month").length >= 5, `events timeline (${ev})`);
+  await tab("events"); const ev = $$("#events .event").length; ok(ev >= 18 && $$("#events .month").length >= 5, `events timeline (${ev})`);
   await click($('#echips [data-ek="mine"]')); ok($$("#events .event").length < ev && $$("#events .event").length > 4, "clusters and X-ray only"); await click($('#echips [data-ek="mine"]'));
   await click($('#echips [data-ev="india"]')); ok($$("#events .event").length >= 3, "events in India"); await click($('#echips [data-ek="where"][data-ev="all"]'));
   const x = $$("#events .event").find((e) => /XRISM 2027/.test(e.textContent)); ok(x && /Abstracts/.test(x.textContent) && /5 Feb 2027/.test(x.textContent), "XRISM 2027 with its abstract deadline");

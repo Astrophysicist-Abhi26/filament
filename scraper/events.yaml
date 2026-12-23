@@ -13,8 +13,6 @@ sources:
      verified: "2026-12 — 176 events a day in Event Horizon 2.0"}
   - {name: Indico Global, kind: indico, group: "Events · astronomy", base: "https://indico.global", url: "https://indico.global", location: see event, min_expected: 20,
      verified: "2026-12 — 233 events a day in Event Horizon 2.0"}
-  - {name: ICTP Trieste, kind: indico, group: "Events · astronomy", base: "https://indico.ictp.it", url: "https://indico.ictp.it", location: "ICTP, Trieste, Italy", min_expected: 10,
-     verified: "2026-12 — runs daily in Event Horizon 2.0"}
   - {name: Astronomy talks online (researchseminars.org), kind: researchseminars, group: "Events · talks", url: "https://researchseminars.org", min_expected: 0,
      verified: "2026-12 — runs daily in Event Horizon 2.0"}
   - {name: IUCAA events, kind: listing, group: "Events · India", url: "https://www.iucaa.in/en/other-info/9-upcoming-events-at-iucaa", location: "IUCAA, Pune, India",
@@ -26,25 +24,24 @@ sources:
   - {name: ICTS Bengaluru programmes, kind: listing, group: "Events · India", url: "https://www.icts.res.in/current-and-upcoming-events", location: "ICTS, Bengaluru, India",
      href_filter: "/(program|discussion-meeting|event|lectures|school|summer-course)/", min_expected: 0, verified: "2026-12 — runs daily in Event Horizon 2.0"}
   - {name: IIA meetings, kind: ical, group: "Events · India", url: "https://events.iiap.res.in/category/3/events.ics", page: "https://events.iiap.res.in/category/3/",
-     location: "Indian Institute of Astrophysics, Bengaluru, India", insecure_ok: true, declared: [astrophysics], min_expected: 0, verified: "2026-12 — runs daily in Event Horizon 2.0"}
+     location: "Indian Institute of Astrophysics, Bengaluru, India", declared: [astrophysics], min_expected: 0, verified: "2026-12 — runs daily in Event Horizon 2.0"}
   - {name: IIA seminars, kind: ical, group: "Events · talks", url: "https://events.iiap.res.in/category/6/events.ics", page: "https://events.iiap.res.in/category/6/", type: seminar,
-     location: "Indian Institute of Astrophysics, Bengaluru, India", insecure_ok: true, declared: [astrophysics], min_expected: 0, verified: "2026-12 — runs daily in Event Horizon 2.0"}
+     location: "Indian Institute of Astrophysics, Bengaluru, India", declared: [astrophysics], min_expected: 0, verified: "2026-12 — runs daily in Event Horizon 2.0"}
   - {name: TIFR astronomy seminars, kind: google_calendar, group: "Events · talks", calendar: bsnfr66t6k67q6iefp9tf39c4g@group.calendar.google.com, type: seminar,
      url: "https://www.tifr.res.in/~daa/events_scheduled.html", location: "TIFR, Mumbai, India", declared: [astrophysics], min_expected: 0, verified: "2026-12 — runs daily in Event Horizon 2.0"}
   - {name: TIFR SciTalks, kind: indico, group: "Events · talks", base: "https://scitalks.tifr.res.in", url: "https://scitalks.tifr.res.in", location: "TIFR, Mumbai, India",
      exclude: "thesis defen[cs]e|synopsis|\\bviva\\b", min_expected: 0, verified: "2026-12 — runs daily in Event Horizon 2.0"}
   - {name: RRI meetings, kind: listing, group: "Events · India", url: "https://www.rri.res.in/meetings", href_filter: "/meetings/", location: "Raman Research Institute, Bengaluru, India",
      min_expected: 0, verified: "2026-12 — runs daily in Event Horizon 2.0"}
-  - {name: NCRA-TIFR meetings and schools, kind: indico, group: "Events · India", base: "https://conf1.ncra.tifr.res.in", url: "https://conf1.ncra.tifr.res.in", location: "NCRA-TIFR, Pune, India",
-     insecure_ok: true, declared: [astrophysics], min_expected: 0, verified: "partly — the server often refuses GitHub's machines"}
+  - {name: NCRA-TIFR meetings and schools, kind: indico, group: "Events · India", base: "https://conf1.ncra.tifr.res.in", url: "https://conf1.ncra.tifr.res.in", location: "NCRA-TIFR, Pune, India", declared: [astrophysics], min_expected: 0, verified: "partly — the server often refuses GitHub's machines"}
   - {name: ARIES meetings, kind: listing, group: "Events · India", url: "https://aries.res.in/announcement", location: "ARIES, Nainital, India", include: "symposi|conference|workshop|school|meeting|IAUS|training",
      declared: [astrophysics], min_expected: 0, verified: "2026-12 — runs daily in Event Horizon 2.0"}
   - {name: IIT Indore events, kind: listing, group: "Events · India", url: "https://www.iiti.ac.in/home/more_events", location: "IIT Indore, Indore, India",
      exclude: "certificate|AICTE|\\bQIP\\b", min_expected: 0, verified: "2026-12 — runs daily in Event Horizon 2.0"}
-  - {name: ESO workshops, kind: listing, group: "Events · astronomy", url: "https://www.eso.org/sci/meetings/garching.html", location: "ESO, Garching, Germany", declared: [astrophysics],
-     min_expected: 0, verified: "no — page pattern not tested live"}
-  - {name: Sexten Center for Astrophysics, kind: listing, group: "Events · astronomy", url: "https://www.sexten-cfa.eu/upcoming-events/", location: "Sexten, Italy", href_filter: "/event/",
-     declared: [astrophysics], min_expected: 0, verified: "partly — event pages (/event/...) seen in Dec 2026, the list page not tested"}
+  - {name: ESO workshops, kind: listing, group: "Events · astronomy", url: "https://www.eso.org/sci/meetings/2027.html", seasons: ["https://www.eso.org/sci/meetings/{year}.html"],
+     href_filter: "/sci/meetings/20[0-9]{2}/", location: "ESO", declared: [astrophysics], min_expected: 0, verified: "2026-12 — list for 2027 read: 14 workshops and schools"}
+  - {name: Sexten Center for Astrophysics, kind: listing, group: "Events · astronomy", url: "https://www.sexten-cfa.eu", location: "Sexten, Italy", href_filter: "/event/", declared: [astrophysics],
+     seasons: ["https://www.sexten-cfa.eu/events/winter{yy}{zz}/", "https://www.sexten-cfa.eu/events/summer-{year}/"], min_expected: 0, verified: "2026-12 — winter and summer lists read: 23 workshops"}
   - {name: Machine-learning summer and winter schools, kind: ml_schools, group: "Events · AI", url: "https://raw.githubusercontent.com/sshkhr/awesome-mlss/master/site/_data/summerschools.yml",
      min_expected: 0, verified: "2026-12 — runs daily in Event Horizon 2.0"}
 

@@ -2,17 +2,10 @@ import scrape as S
 from events import KINDS, run
 from sources_feeds import fetch_rss
 from sources_manual import fetch_issues, parse_issue_form
-from sources_web import fetch_aas, fetch_ajo, fetch_asi, fetch_euraxess, fetch_inspire_jobs, fetch_listing
+from sources_web import fetch_ajo, fetch_asi, fetch_euraxess, fetch_inspire_jobs, fetch_listing
 
 
-def test_aas_job_register(fake_http):
-    jobs = fetch_aas({"name": "AAS", "url": "https://aas.org/jobregister"})
-    j = next(x for x in jobs if x["title"].startswith("Postdoctoral Associate – Observations"))
-    assert (j["url"], j["org"], j["posted"], j["deadline"]) == ("https://aas.org/jobregister/ad/ad2973be", "University of Arkansas", "2026-12-01", "2027-01-16")
-    assert j["location"] == "Fayetteville, AR United States" and j["hints"]["kind"] == "postdoc"
-    kinds = {x["title"]: x["hints"].get("kind") for x in jobs}
-    assert kinds["Summer Student Programme"] == "visit" and kinds["Staff Scientist (NED)"] == "scientist"
-    assert kinds["Professorship (W3) for High Energy Astrophysics"] == "faculty"
+
 
 
 def test_inspire_jobs(fake_http):

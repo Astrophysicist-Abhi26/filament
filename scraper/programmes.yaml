@@ -150,14 +150,16 @@ programmes:
   verified: false
 - id: deepmind-student
   kind: ai
-  name: Google DeepMind Student Researcher programme
-  funder: Google DeepMind
-  region: global
-  url: https://deepmind.google/about/careers/
-  who: Current students, usually PhD level, working on a research project for a few months.
-  fit: Fits a PhD student with solid machine-learning work to show.
+  name: Google Student Researcher, PhD, 2027
+  funder: Google and Google DeepMind
+  region: north-america
+  url: https://www.google.com/about/careers/applications/jobs/results/134313315235963590-student-researcher
+  who: Enrolled PhD students in computer science, statistics or a related technical field, with a clear research focus. This call is for US offices and
+    needs you to live in the US for the whole project.
+  fit: Only with real machine-learning research to show. Reviewed as applications arrive, so early is better.
   now: true
-  verified: false
+  windows: [{label: Starts January to August 2027, deadline: 2027-07-16, checked: 2026-12-23}]
+  verified: true
 - id: schmidt-ai
   kind: ai
   name: Schmidt AI in Science Postdoctoral Fellowships
@@ -197,8 +199,7 @@ programmes:
   length: 3 years, up to 5
   url: https://www.ncra.tifr.res.in/jobs/academic/pdf
   who: PhDs in any branch of astronomy, with other wavebands welcome alongside radio.
-  fit: Home of the GMRT. Radio halos and relics are the other half of the cluster story. Rounds close every 30 April and 31 October.
-  windows: [{label: Spring round, deadline: 2027-04-30, checked: 2026-12-23}]
+  fit: Home of the GMRT. Radio halos and relics are the other half of the cluster story. One round a year, closing on 31 October.
   verified: true
 - id: iia-pdf
   kind: fellowship

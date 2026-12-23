@@ -26,7 +26,7 @@ from sources_ats import probe          # noqa: E402
 
 HOW = {"rss": "RSS feed", "euraxess": "EURAXESS search pages", "links": "job-link page", "listing": "notice page",
        "greenhouse": "Greenhouse API", "lever": "Lever API", "ashby": "Ashby API", "workable": "Workable API",
-       "workday": "Workday search", "manual": "added by hand", "aas": "category tables", "asi": "job table", "inspire_jobs": "JSON API", "ajo": "job list",
+       "workday": "Workday search", "manual": "added by hand", "asi": "job table", "inspire_jobs": "JSON API", "ajo": "job list",
        "heasarc": "meeting list", "cadc": "RSS feed and mirror", "inspire": "JSON API", "researchseminars": "JSON API", "ml_schools": "YAML file", "ical": "iCal feed",
        "google_calendar": "public calendar", "indico": "Indico API", "curated": "added by hand", "issues": "GitHub issues"}
 

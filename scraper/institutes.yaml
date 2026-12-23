@@ -26,7 +26,7 @@ sources:
     href_filter: "/opportunities/"
     page_deadline: true
     min_expected: 0
-    verified: "2026-12 — page read; rounds close on 30 April and 31 October, so it is empty between rounds"
+    verified: "2026-12 — page read; the yearly round closes on 31 October, so it is empty until the next one"
   - name: IIA Bengaluru, job openings
     url: https://www.iiap.res.in/iia_jobs/
     group: India
@@ -35,7 +35,6 @@ sources:
     country: IN
     topics: [astro.general]
     keep_untagged: true
-    insecure_ok: true
     exclude: "clerk|driver|security|canteen|administrat|tender|accounts|consultant|communicator|officer|library|medical|hindi|ERP|civil"
     min_expected: 0
     verified: "2026-12 — page read; only office posts open in December. The fellowship rounds are under Programmes"

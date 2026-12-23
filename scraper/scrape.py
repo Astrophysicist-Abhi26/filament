@@ -2,7 +2,7 @@
 """
 Filament: daily pipeline.
 
-  positions: AAS Job Register, INSPIRE, EURAXESS, AcademicJobsOnline, HyperSpace, job feeds, Indian institute
+  positions: ASI job register, INSPIRE, EURAXESS, AcademicJobsOnline, HyperSpace, job feeds, Indian institute
              pages, AI-lab job boards, watchlist and "Add" issues
   events:    HEASARC, CADC, INSPIRE, Indico servers, IUCAA, ICTS, IIA, TIFR, ML schools ... (events.py)
   -> health check (a broken source keeps its last good entries for a few days)
@@ -44,7 +44,7 @@ from geo import COUNTRIES, REGIONS                                  # noqa: E402
 from sources_ats import fetch_company                               # noqa: E402
 from sources_feeds import fetch_rss                                 # noqa: E402
 from sources_manual import fetch_issues, fetch_watchlist            # noqa: E402
-from sources_web import (fetch_aas, fetch_ajo, fetch_asi, fetch_euraxess, fetch_inspire_jobs,  # noqa: E402
+from sources_web import (fetch_ajo, fetch_asi, fetch_euraxess, fetch_inspire_jobs,  # noqa: E402
                          fetch_links, fetch_listing)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -107,7 +107,7 @@ class Source:
 
 
 def build_sources(include_disabled=False):
-    types = {"rss": fetch_rss, "euraxess": fetch_euraxess, "links": fetch_links, "aas": fetch_aas, "asi": fetch_asi, "inspire_jobs": fetch_inspire_jobs, "ajo": fetch_ajo}
+    types = {"rss": fetch_rss, "euraxess": fetch_euraxess, "links": fetch_links, "asi": fetch_asi, "inspire_jobs": fetch_inspire_jobs, "ajo": fetch_ajo}
     out = [Source(s["name"], types[s["type"]], s, s.get("group", "Other"), s["type"])
            for s in load_yaml("sources.yaml").get("sources", [])]
     out += [Source(s["name"], fetch_listing, s, s.get("group", "Institutes"), "listing")

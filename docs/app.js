@@ -237,7 +237,7 @@
   }
   function renderList() {
     const T = TABS[S.tab], all = S.jobs.filter((j) => T.test(j) && open(j)).length, list = S.jobs.filter((j) => passes(j)).sort(SORTS[S.sort] || SORTS.match);
-    $("#listhead").textContent = T.head; $("#listsub").textContent = T.sub;
+    $("#listhead").textContent = T.head; $("#listsub").innerHTML = esc(T.sub) + (S.tab === "postdocs" ? ' The big <a href="https://aas.org/jobregister" target="_blank" rel="noopener">AAS Job Register</a> does not allow automatic reading, so open it yourself once a week.' : "");
     $("#count").textContent = `${list.length === all ? plural(all, "opening") : `${list.length} of ${plural(all, "opening")}`}${S.q ? ` matching “${S.q}”` : ""}`;
     $("#list").innerHTML = list.length ? list.slice(0, S.shown).map(card).join("") : `<p class="empty">${all ? "Nothing matches. Remove a filter or shorten the search." : "Nothing live here today. Filament looks again tomorrow morning."}</p>`;
     $("#more").hidden = list.length <= S.shown; $("#more").textContent = `Show more (${list.length - S.shown})`;
@@ -341,9 +341,9 @@
     const s = (S.prof && S.prof.search) || {}, terms = (s.terms || []).length ? s.terms : ["postdoc galaxy clusters"], places = (s.places || []).length ? s.places : ["Europe"];
     const q = terms[S.term] || terms[0], p = places[S.place] || places[0], e = encodeURIComponent;
     const links = [["LinkedIn jobs", `https://www.linkedin.com/jobs/search/?keywords=${e(q)}&location=${e(p)}&f_TPR=r2592000`, "Adverts from the last month"], ["LinkedIn posts", `https://www.linkedin.com/search/results/content/?keywords=${e(q)}&sortBy=%22date_posted%22`, "Group leaders announcing openings"],
-      ["Google jobs", `https://www.google.com/search?q=${e(q + " " + p)}&ibp=htl;jobs`, "Many job boards at once"], ["AAS Job Register", "https://aas.org/jobregister", "The main astronomy board"], ["Bluesky", `https://bsky.app/search?q=${e(q)}`, "Many astronomers post here"], ["X", `https://x.com/search?q=${e(q)}&f=live`, "Latest posts"],
+      ["Google jobs", `https://www.google.com/search?q=${e(q + " " + p)}&ibp=htl;jobs`, "Many job boards at once"], ["AAS Job Register", "https://aas.org/jobregister", "The biggest astronomy board. Look once a week"], ["Bluesky", `https://bsky.app/search?q=${e(q)}`, "Many astronomers post here"], ["X", `https://x.com/search?q=${e(q)}&f=live`, "Latest posts"],
       ["arXiv: X-ray clusters", "https://arxiv.org/search/?query=galaxy+clusters+X-ray&searchtype=all", "Who is publishing now, and so who may be hiring"], ["EURAXESS", "https://euraxess.ec.europa.eu/jobs/search?f%5B0%5D=job_research_field%3A34", "European research jobs, astronomy"]];
-    $("#search").innerHTML = `<h2>Search elsewhere</h2><p class="muted">LinkedIn and X do not allow automatic reading, so these buttons open a ready-made search instead. When something looks good, add it to the tracker.</p>
+    $("#search").innerHTML = `<h2>Search elsewhere</h2><p class="muted">AAS, LinkedIn and X do not allow automatic reading, so these buttons take you there instead. When something looks good, add it to the tracker.</p>
       <div class="chips">${terms.map((t, i) => `<button data-term="${i}" aria-pressed="${t === q}">${esc(t)}</button>`).join("")}</div><div class="chips">${places.map((t, i) => `<button data-place="${i}" aria-pressed="${t === p}">${esc(t)}</button>`).join("")}</div>
       <div class="links">${links.map(([n, u, d]) => `<a class="lcard" href="${esc(u)}" target="_blank" rel="noopener"><b>${esc(n)}</b><small>${esc(d)}</small></a>`).join("")}</div>`;
   }

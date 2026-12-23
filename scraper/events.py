@@ -200,7 +200,7 @@ def _ics(cfg, text):
 
 
 def ical(cfg):
-    return _ics(cfg, get(cfg["url"], feed=True, insecure_ok=bool(cfg.get("insecure_ok"))).text)
+    return _ics(cfg, get(cfg["url"], feed=True).text)
 
 
 def google_calendar(cfg):
@@ -208,14 +208,14 @@ def google_calendar(cfg):
 
 
 def indico(cfg):
-    base, insecure, out = cfg["base"].rstrip("/"), bool(cfg.get("insecure_ok")), []
+    base, out = cfg["base"].rstrip("/"), []
     frm, to = today().isoformat(), (today() + dt.timedelta(days=HORIZON_DAYS)).isoformat()
     for cat in cfg.get("categories") or [0]:
         try:
-            data = get(f"{base}/export/categ/{cat}.json", feed=True, insecure_ok=insecure, params={"from": frm, "to": to, "limit": 500}).json()
+            data = get(f"{base}/export/categ/{cat}.json", feed=True, params={"from": frm, "to": to, "limit": 500}).json()
             results = data["results"]
         except Exception:                                           # noqa: BLE001 — some servers want a key for JSON but publish iCal
-            out += _ics(dict(cfg, page=f"{base}/category/{cat}/"), get(f"{base}/category/{cat}/events.ics", feed=True, insecure_ok=insecure).text)
+            out += _ics(dict(cfg, page=f"{base}/category/{cat}/"), get(f"{base}/category/{cat}/events.ics", feed=True).text)
             continue
         for e in results:
             loc = clean(e.get("location") or "")
@@ -225,10 +225,28 @@ def indico(cfg):
     return out
 
 
+def season_urls(cfg):
+    """Pages with a year in the address: {year} is 2027, {yy}{zz} is 2627. Last season, this one and the next are tried."""
+    if not cfg.get("seasons"):
+        return [(cfg["url"], None)]
+    y0 = today().year
+    return [(t.format(year=y, yy=y % 100, zz=(y + 1) % 100), y if "{year}" in t else None) for t in cfg["seasons"] for y in (y0 - 1, y0, y0 + 1)]
+
+
 def listing(cfg):
-    out = []
-    for e in extract_listing(cfg["url"], cfg["name"], cfg.get("location", ""), href_filter=cfg.get("href_filter"),
-                             raw_type=cfg.get("type"), insecure_ok=bool(cfg.get("insecure_ok"))):
+    out, found, last = [], [], None
+    urls = season_urls(cfg)
+    for url, year in urls:
+        try:
+            found += extract_listing(url, cfg["name"], cfg.get("location", ""), href_filter=cfg.get("href_filter"), raw_type=cfg.get("type"), year=year)
+            last = "read"
+        except Exception as e:                                      # noqa: BLE001 - next season's page may not exist yet
+            if len(urls) == 1:
+                raise
+            last = last or e
+    if isinstance(last, Exception):
+        raise last
+    for e in found:
         out.append(ev(cfg, e["title"], e["url"], e["start_date"], e["end_date"], description=e.get("description"), speaker=e.get("speaker")))
     return out
 

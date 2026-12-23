@@ -107,9 +107,12 @@ def _heading(node, min_title):
     return None
 
 
+_MONTH = re.compile(r"(?<=\d )(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sept?(?:ember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\b")
+
+
 def extract_listing(url, source, default_location, href_filter=None,
-                    min_title=10, raw_type=None, html=None, insecure_ok=False):
-    soup = BeautifulSoup(html if html is not None else get(url, insecure_ok=insecure_ok).text,
+                    min_title=10, raw_type=None, html=None, year=None):
+    soup = BeautifulSoup(html if html is not None else get(url).text,
                          "html.parser")
     base_host = urlparse(url).netloc.lower().removeprefix("www.")
     _strip_chrome(soup)
@@ -154,6 +157,8 @@ def extract_listing(url, source, default_location, href_filter=None,
                     continue
                 title = h
             start, end = parse_date_range(text)
+            if not start and year and not re.search(r"\b20\d\d\b", text.replace(title, " ")):       # a page for one year often leaves it out
+                start, end = parse_date_range(_MONTH.sub(rf"\1 {year}", text.replace(title, " ")))
             if start:
                 desc = text.replace(title, " ", 1).strip()[:500]
                 break

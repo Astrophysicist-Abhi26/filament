@@ -1,5 +1,5 @@
 """
-Position sources that are web pages or JSON APIs: the AAS Job Register, INSPIRE-HEP jobs,
+Position sources that are web pages or JSON APIs: the ASI job register, INSPIRE-HEP jobs,
 AcademicJobsOnline, EURAXESS, boards that list job links, and institute notice pages (IUCAA,
 NCRA, IIA, TIFR ...) read by a generic extractor. robots.txt is honoured for every web page.
 
@@ -23,7 +23,7 @@ _CHROME = ("nav", "header", "footer", "script", "style", "noscript", "form", "as
 
 
 def _soup(url, src):
-    r = C.get(url, insecure_ok=bool(src.get("insecure_ok")))
+    r = C.get(url)
     return BeautifulSoup(r.text, "html.parser")
 
 
@@ -248,11 +248,11 @@ def extract_listing(soup, url, src):
     page_host = urlparse(url).netloc
     max_age, page_deadline = src.get("url_date_days"), None
     if src.get("page_deadline"):                 # one closing date for the whole round, written above the links
-        m = C.DEADLINE_CUE.search(_text(soup))
-        found = C.find_dates(_text(soup)[m.end():m.end() + 90], dayfirst) if m else []
-        if found and found[0][1] < C.today():
-            return []                            # the round is over
-        page_deadline = found[0][1].isoformat() if found else None
+        whole = _text(soup)
+        found = [d for m in C.DEADLINE_CUE.finditer(whole) for _, d in C.find_dates(whole[m.end():m.end() + 90], dayfirst)[:1]]
+        if not found or max(found) < C.today():
+            return []                            # the round is over, or no round is announced
+        page_deadline = max(found).isoformat()
     out, seen, seen_blocks = [], set(), set()
     for a in soup.find_all("a", href=True):
         raw = a["href"].strip()
@@ -318,39 +318,6 @@ def fetch_listing(src):
             errors.append(e)
     if errors and len(errors) == len(urls):
         raise errors[0]
-    return out
-
-
-# ---------------------------------------------------------------------------
-# AAS Job Register: one table per category (Title, Institution, Location(s), Posted, Deadline)
-# ---------------------------------------------------------------------------
-_AAS_KINDS = [(re.compile(r"post-?doc", re.I), "postdoc"), (re.compile(r"pre-?doc", re.I), "phd"),
-              (re.compile(r"tenure-track", re.I), "faculty"), (re.compile(r"visiting", re.I), "faculty"),
-              (re.compile(r"scientific|science engineering", re.I), "scientist")]
-
-
-def fetch_aas(src):
-    soup = _soup(src["url"], src)
-    out, seen = [], set()
-    for table in soup.find_all("table"):
-        cap = table.find("caption")
-        cat = _text(cap)[:60] if cap else ""
-        kind = next((k for rx, k in _AAS_KINDS if rx.search(cat)), None)
-        for tr in table.find_all("tr"):
-            tds = tr.find_all("td")
-            a = tr.find("a", href=re.compile(r"/jobregister/ad/"))
-            if a is None or len(tds) < 5:
-                continue
-            url = urljoin(src["url"], a["href"])
-            if url in seen:
-                continue
-            seen.add(url)
-            title = _text(a)
-            hints = {**hints_of(src), "kind": kind} if kind else hints_of(src)
-            if kind == "faculty" and re.search(r"visitor|summer student", title, re.I):
-                hints["kind"] = "visit"
-            out.append(posting(title, url, src["name"], org=_text(tds[1]), location=_text(tds[2]),
-                               posted=C.parse_date(_text(tds[3])), deadline=C.parse_date(_text(tds[4])), hints=hints))
     return out
 
 

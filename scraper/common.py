@@ -28,11 +28,6 @@ TIMEOUT = 30
 CONNECT_TIMEOUT = 10
 HOST_GAP = float(os.environ.get("FL_HOST_GAP", "1.0"))   # seconds between two requests to one host
 
-BROWSER_UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/537.36 "
-              "(KHTML, like Gecko) Chrome/126.0 Safari/537.36")
-_BROWSER_HEADERS = {"User-Agent": BROWSER_UA,
-                    "Accept": "text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8",
-                    "Accept-Language": "en-GB,en;q=0.9"}
 
 
 RETRY_AFTER_CAP = 20   # seconds; a site that says "come back in an hour" is not waited for
@@ -176,10 +171,49 @@ def _finish(r):
     return r
 
 
-def get(url, feed=False, insecure_ok=False, headers=None, **kw):
-    """GET with retries, robots.txt, per-host pacing and two fallbacks Indian institute
-    sites need: a browser User-Agent after 403/406, and (only for sources marked
-    insecure_ok) reading a page whose server ships an incomplete TLS chain."""
+_CHAINS = {}
+
+
+def repaired_bundle(host):
+    """Some institute servers forget to send their intermediate certificate. Browsers fetch it from the address printed in the
+    server's own certificate; so does this. The finished chain must still lead to a trusted root and match the host name,
+    otherwise it raises. Returns a CA bundle file for this host."""
+    if host not in _CHAINS:
+        import ssl
+        import tempfile
+
+        import certifi
+        from cryptography import x509
+        from cryptography.hazmat.primitives.serialization import Encoding
+        from cryptography.x509.verification import PolicyBuilder, Store
+        name, _, port = host.partition(":")
+        leaf = cert = x509.load_pem_x509_certificate(ssl.get_server_certificate((name, int(port or 443)), timeout=CONNECT_TIMEOUT).encode())
+        extra = []
+        for _step in range(3):
+            try:
+                aia = cert.extensions.get_extension_for_class(x509.AuthorityInformationAccess).value
+            except x509.ExtensionNotFound:
+                break
+            where = next((d.access_location.value for d in aia if d.access_method == x509.AuthorityInformationAccessOID.CA_ISSUERS), None)
+            if not where:
+                break
+            raw = HTTP.get(where, timeout=(CONNECT_TIMEOUT, 15)).content
+            cert = x509.load_pem_x509_certificate(raw) if b"-----BEGIN" in raw else x509.load_der_x509_certificate(raw)
+            if cert.issuer == cert.subject:
+                break
+            extra.append(cert)
+        with open(certifi.where(), "rb") as fh:
+            roots = fh.read()
+        PolicyBuilder().store(Store(x509.load_pem_x509_certificates(roots))).build_server_verifier(x509.DNSName(name)).verify(leaf, extra)
+        with tempfile.NamedTemporaryFile(suffix=".pem", delete=False) as out:
+            out.write(roots + b"\n" + b"".join(c.public_bytes(Encoding.PEM) for c in extra))
+        _CHAINS[host] = out.name
+    return _CHAINS[host]
+
+
+def get(url, feed=False, headers=None, **kw):
+    """GET with retries, robots.txt and per-host pacing. A 403 is taken as a no: nothing is retried under another name.
+    A server that ships an incomplete certificate chain gets the chain completed and verified (repaired_bundle)."""
     timeout = _timeout(kw)
     headers = dict(headers or {})
     host = urlparse(url).netloc.lower()
@@ -188,22 +222,17 @@ def get(url, feed=False, insecure_ok=False, headers=None, **kw):
     if not feed:
         check_robots(url)
     _pace(host)
-    verify = True
     try:
-        r = HTTP.get(url, headers=headers, timeout=timeout, **kw)
+        r = HTTP.get(url, headers=headers, timeout=timeout, verify=_CHAINS.get(host, True), **kw)
     except requests.exceptions.ConnectTimeout:
         _DEAD_HOSTS.add(host)
         raise
-    except requests.exceptions.SSLError:
-        if not insecure_ok:
-            raise
-        import urllib3
-        urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
-        verify = False
-        r = HTTP.get(url, headers=headers, timeout=timeout, verify=False, **kw)
-    if r.status_code in (403, 406):
-        _pace(host)
-        r = HTTP.get(url, headers={**headers, **_BROWSER_HEADERS}, timeout=timeout, verify=verify, **kw)
+    except requests.exceptions.SSLError as e:
+        try:
+            bundle = repaired_bundle(host)
+        except Exception as why:                         # noqa: BLE001 - keep the original error, say why the repair failed
+            raise requests.exceptions.SSLError(f"certificate not trusted, and its chain could not be completed ({type(why).__name__}: {str(why)[:120]})") from e
+        r = HTTP.get(url, headers=headers, timeout=timeout, verify=bundle, **kw)
     return _finish(r)
 
 
@@ -494,6 +523,7 @@ def parse_date_range(text):
     if not text:
         return None, None
     t = clean(text).replace("\u2009", " ")
+    t = re.sub(r"\b(20\d\d)/(\d\d)/(\d\d)\b", r"\1-\2-\3", t)
     m = _YMD_WORDS.search(t)
     if m:
         y, m1, d1, m2, d2 = m.groups()

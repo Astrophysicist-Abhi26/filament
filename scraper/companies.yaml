@@ -3,7 +3,7 @@
 # Find a lab's board name:  python scraper/doctor.py --probe <slug>
 companies:
   - {name: Anthropic, ats: greenhouse, slug: anthropic, group: ai, verified: true}
-  - {name: Google DeepMind, ats: greenhouse, slug: deepmind, group: ai, verified: false}
+  # Google DeepMind closed its own board in 2026 and moved to Google Careers: see programmes.yaml.
   - {name: OpenAI, ats: ashby, slug: openai, group: ai, verified: false}
   - {name: Lila Sciences, ats: greenhouse, slug: lilasciences, group: ai, verified: true}
   - {name: Isomorphic Labs, ats: greenhouse, slug: isomorphiclabs, group: ai, verified: true}

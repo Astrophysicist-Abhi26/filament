@@ -20,7 +20,6 @@ FIXTURES = os.path.join(ROOT, "tests", "fixtures")
 # (method, URL regex, fixture file or None for "404 Not Found"). First match wins.
 ROUTES = [
     ("GET", r"/robots\.txt$", None),
-    ("GET", r"aas\.org/jobregister$", "aas.html"),
     ("GET", r"inspirehep\.net/api/jobs", "inspire_jobs.json"),
     ("GET", r"inspirehep\.net/api/conferences", "empty_hits.json"),
     ("GET", r"hyperspace\.uni-frankfurt\.de", "hyperspace.xml"),
@@ -31,6 +30,9 @@ ROUTES = [
     ("GET", r"astron-soc\.in/list-of-jobs", "asi.html"),
     ("GET", r"prl\.res\.in/prl-eng/advertisement", "prl.html"),
     ("GET", r"ncra\.tifr\.res\.in/jobs/academic/pdf", "ncra.html"),
+    ("GET", r"eso\.org/sci/meetings/2027\.html", "eso.html"),
+    ("GET", r"sexten-cfa\.eu/events/summer-2027", "sexten.html"),
+    ("GET", r"eso\.org/sci/meetings/20|sexten-cfa\.eu/events/", None),
     ("GET", r"heasarc\.gsfc\.nasa\.gov/docs/heasarc/meetings", "heasarc.html"),
     ("GET", r"cadc2ical", "empty_meetings.json"),
     ("GET", r"summerschools\.yml", "mlss.yml"),

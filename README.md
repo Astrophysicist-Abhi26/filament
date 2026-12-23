@@ -3,7 +3,7 @@
 Postdocs, short research visits, events and AI openings for Riya, who studies X-ray emission from galaxy clusters.
 
 Galaxy clusters grow where cosmic filaments meet, fed by whatever flows in along them. This site does the same with
-opportunities: every morning a GitHub Action reads about 50 public sources, keeps the astronomy, ranks it for her and publishes the page.
+opportunities: every morning a GitHub Action reads 46 public sources, keeps the astronomy, ranks it for her and publishes the page.
 
 | Tab | What it shows |
 |---|---|
@@ -45,7 +45,7 @@ python scraper/doctor.py --only HEASARC        # test one source against the liv
 ```
 
 First-time setup: [RUNBOOK.md](RUNBOOK.md). All sources: [SOURCES.md](SOURCES.md). Plain Python and plain JavaScript, no database, no build step.
-Web pages are read only where robots.txt allows it. The event readers come from Event Horizon 2.0, the job pipeline from Chrysalis.
+Web pages are read only where robots.txt allows it, a refusal is taken as a no, and boards whose terms forbid copying (AAS, LinkedIn, X) are only linked. The event readers come from Event Horizon 2.0, the job pipeline from Chrysalis.
 
 The spectrum at the bottom of the page is a schematic simulation (a 6 keV continuum, the Fe XXV and Fe XXVI lines, Gaussian detector
 resolution), not real data.

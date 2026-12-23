@@ -1,13 +1,16 @@
 # Exact versions installed by the daily run (generated from requirements.in, Nov 2026)
 beautifulsoup4==4.15.0
 certifi==2026.10.18
+cffi==2.1.1
 charset-normalizer==3.5.2
+cryptography==50.0.1
 feedparser==6.0.14
 feedparser-sgmllib==2.1.0
 idna==3.20
 iniconfig==2.3.1
 packaging==26.4
 pluggy==1.7.0
+pycparser==3.0
 pygments==2.21.0
 pytest==9.2.0
 python-dateutil==4.0.0

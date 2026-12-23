@@ -24,7 +24,8 @@ def test_offline_run_builds_the_site_data(tmp_path, monkeypatch):
                  "Director of High Energy Physics Division, Argonne National Laboratory", "Tenure-Track Faculty Positions"):
         assert gone not in titles, gone
     nordita = [j for j in d["jobs"] if "primordial magnetic field" in j["title"]]
-    assert len(nordita) == 1 and len(nordita[0]["sources"]) == 2                 # AAS and INSPIRE carry the same post
+    assert len(nordita) == 1
+    assert not any("AAS" in x for h in d["health"] for x in [h["name"]])          # its terms forbid automated copying
     assert len(d["health"]) == len(S.build_sources())
     assert (tmp_path / "notify" / "digest.md").read_text().startswith("### ")
     xr = [e for e in d["events"] if "XRISM 2027" in e["title"]]
@@ -38,14 +39,14 @@ def test_a_broken_source_keeps_its_entries(tmp_path, monkeypatch):
     e0 = next(e for e in d["events"] if e["title"].startswith("XPOCO"))
     e0["first_seen"] = "2026-12-01"
     out.write_text(json.dumps(d))
-    monkeypatch.setattr(offline, "ROUTES", [("GET", r"heasarc|aas\.org/jobregister$", "missing.html")] + offline.ROUTES)
+    monkeypatch.setattr(offline, "ROUTES", [("GET", r"heasarc|inspirehep\.net/api/jobs", "missing.html")] + offline.ROUTES)
     _, d2 = run(tmp_path, monkeypatch)
     h = {x["name"]: x for x in d2["health"]}
     assert h["HEASARC high-energy meetings"]["status"] == "error" and h["HEASARC high-energy meetings"]["carried"] > 10
-    assert h["AAS Job Register"]["carried"] > 30
+    assert h["INSPIRE jobs (astrophysics)"]["carried"] >= 10
     e = next(e for e in d2["events"] if e["title"].startswith("XPOCO"))
     assert e["carried"] and e["first_seen"] == "2026-12-01" and "xray.data" in e["topics"]
-    assert any(j["title"].startswith("Postdoctoral Position in Galactic Dynamics") and j["carried"] for j in d2["jobs"])
+    assert any(j.get("carried") for j in d2["jobs"])
 
 
 def test_same_meeting_from_two_calendars():

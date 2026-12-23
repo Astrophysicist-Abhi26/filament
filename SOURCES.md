@@ -7,27 +7,26 @@ some of its URLs were checked, the rest follow the same pattern; **to confirm** 
 site's documented pattern but was not tested. An unconfirmed source that fails shows amber on the
 site, and `python scraper/doctor.py --probe <slug>` finds a company's right job board.
 
-## Astronomy job boards
-
-| Source | Read as | Status | Notes |
-|---|---|---|---|
-| [AAS Job Register](https://aas.org/jobregister) | category tables | confirmed | 2026-12 — six category tables read from the live page (title, institution, location, posted, deadline) |
-| [INSPIRE jobs (astrophysics)](https://inspirehep.net/jobs) | JSON API | confirmed | 2026-12 — JSON API answered with 122 open astro-ph jobs |
-| [HyperSpace@GU (gravity and cosmology)](https://hyperspace.uni-frankfurt.de/category/jobs/feed/) | RSS feed | confirmed | 2026-12 — feed read live, newest entry one day old |
-| [AcademicJobsOnline, astronomy and astrophysics](https://academicjobsonline.org/ajo/Astronomy%20and%20Astrophysics) | job list | confirmed | 2026-12 — list format read live |
-
 ## India
 
 | Source | Read as | Status | Notes |
 |---|---|---|---|
 | [Astronomical Society of India job register](https://astron-soc.in/list-of-jobs) | job table | confirmed | 2026-12 — table read live (title, category, posted, deadline); six openings |
 | [IUCAA Pune, opportunities](https://www.iucaa.in/en/opportunities) | notice page | confirmed | 2026-12 — page read; postdoc, project and trainee notices with deadlines |
-| [NCRA-TIFR Pune, postdoctoral fellowships](https://www.ncra.tifr.res.in/jobs/academic/pdf) | notice page | confirmed | 2026-12 — page read; rounds close on 30 April and 31 October, so it is empty between rounds |
+| [NCRA-TIFR Pune, postdoctoral fellowships](https://www.ncra.tifr.res.in/jobs/academic/pdf) | notice page | confirmed | 2026-12 — page read; the yearly round closes on 31 October, so it is empty until the next one |
 | [IIA Bengaluru, job openings](https://www.iiap.res.in/iia_jobs/) | notice page | confirmed | 2026-12 — page read; only office posts open in December. The fellowship rounds are under Programmes |
 | [RRI Bengaluru, openings](https://www.rri.res.in/careers/regular-other-openings) | notice page | confirmed | 2026-12 — table read (description, group, last date); quantum and office posts are left out |
 | [ARIES Nainital, announcements](https://aries.res.in/announcement) | notice page | partly confirmed | partly — board read every day by Event Horizon 2.0 for its meetings |
 | [IISc Bengaluru, contract and project staff](https://www.iisc.ac.in/careers/contract-project-staff) | notice page | confirmed | 2026-11 — used every day by Chrysalis; only astronomy posts are kept here |
 | [PRL Ahmedabad, advertisements](https://www.prl.res.in/prl-eng/advertisement) | notice page | confirmed | 2026-12 — page read; it gives no closing dates, so only notices from the last 60 days are kept |
+
+## Astronomy job boards
+
+| Source | Read as | Status | Notes |
+|---|---|---|---|
+| [INSPIRE jobs (astrophysics)](https://inspirehep.net/jobs) | JSON API | confirmed | 2026-12 — JSON API answered with 122 open astro-ph jobs |
+| [HyperSpace@GU (gravity and cosmology)](https://hyperspace.uni-frankfurt.de/category/jobs/feed/) | RSS feed | confirmed | 2026-12 — feed read live, newest entry one day old |
+| [AcademicJobsOnline, astronomy and astrophysics](https://academicjobsonline.org/ajo/Astronomy%20and%20Astrophysics) | job list | confirmed | 2026-12 — list format read live |
 
 ## Europe
 
@@ -36,7 +35,6 @@ site, and `python scraper/doctor.py --probe <slug>` finds a company's right job 
 | [EURAXESS, astronomy](https://euraxess.ec.europa.eu/jobs/search?f%5B0%5D=job_research_field%3A34) | EURAXESS search pages | confirmed | The site's own filter returned every job on 23 Dec 2026, so Filament reads the newest pages and keeps astronomy itself. 2026-12 — field id 34 (astronomy) read from the live search form |
 | [Max Planck Society](https://www.mpg.de/feeds/jobs.rss) | RSS feed | confirmed | 2026-11 — used every day by Chrysalis |
 | [jobs.ac.uk, physics and astronomy](https://www.jobs.ac.uk/search/astronomy) | job-link page | to confirm | no — job-link pattern known, these list pages not tested |
-| [Academic Positions, astrophysics](https://academicpositions.com/jobs/field/astrophysics) | job-link page | partly confirmed | partly — link pattern used every day by Chrysalis; the astronomy pages follow it |
 
 ## Global
 
@@ -57,7 +55,6 @@ site, and `python scraper/doctor.py --probe <slug>` finds a company's right job 
 | Source | Read as | Status | Notes |
 |---|---|---|---|
 | [Anthropic](https://job-boards.greenhouse.io/anthropic) | Greenhouse API | confirmed |  |
-| [Google DeepMind](https://job-boards.greenhouse.io/deepmind) | Greenhouse API | to confirm |  |
 | [OpenAI](https://jobs.ashbyhq.com/openai) | Ashby API | to confirm |  |
 | [Lila Sciences](https://job-boards.greenhouse.io/lilasciences) | Greenhouse API | confirmed |  |
 | [Isomorphic Labs](https://job-boards.greenhouse.io/isomorphiclabs) | Greenhouse API | confirmed |  |
@@ -79,9 +76,8 @@ site, and `python scraper/doctor.py --probe <slug>` finds a company's right job 
 | [CADC international astronomy meetings](https://www.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/en/meetings/) | RSS feed and mirror | confirmed | 2026-12 — 129 events a day in Event Horizon 2.0 |
 | [INSPIRE conferences](https://inspirehep.net/conferences) | JSON API | confirmed | 2026-12 — 176 events a day in Event Horizon 2.0 |
 | [Indico Global](https://indico.global) | Indico API | confirmed | 2026-12 — 233 events a day in Event Horizon 2.0 |
-| [ICTP Trieste](https://indico.ictp.it) | Indico API | confirmed | 2026-12 — runs daily in Event Horizon 2.0 |
-| [ESO workshops](https://www.eso.org/sci/meetings/garching.html) | notice page | to confirm | no — page pattern not tested live |
-| [Sexten Center for Astrophysics](https://www.sexten-cfa.eu/upcoming-events/) | notice page | partly confirmed | partly — event pages (/event/...) seen in Dec 2026, the list page not tested |
+| [ESO workshops](https://www.eso.org/sci/meetings/2027.html) | notice page | confirmed | 2026-12 — list for 2027 read: 14 workshops and schools |
+| [Sexten Center for Astrophysics](https://www.sexten-cfa.eu) | notice page | confirmed | 2026-12 — winter and summer lists read: 23 workshops |
 
 ## Events · talks
 

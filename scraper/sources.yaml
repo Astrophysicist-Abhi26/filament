@@ -1,19 +1,16 @@
 # Filament: job boards and feeds. One entry = one source = one line in the site's "Sources" tab.
 # Institute notice pages are in institutes.yaml, AI labs in companies.yaml, events in events.yaml.
 #
-# type      aas | asi | inspire_jobs | ajo | euraxess | rss (parser: madgex | mpg | hyperspace | labelled | generic) | links
+# type      asi | inspire_jobs | ajo | euraxess | rss (parser: madgex | mpg | hyperspace | labelled | generic) | links
 # verified  how / when the page was confirmed. "no" = follows the board's documented pattern but was not tested live:
 #           if it fails, the Sources tab shows it amber (not red) and `python scraper/doctor.py` tells you more.
 # topics    given to postings whose text names no field (only for boards that carry astronomy alone)
 
+#
+# Left out on purpose: the AAS Job Register (its terms of use forbid automated copying and re-posting), Academic Positions (refuses
+# automated readers), LinkedIn and X. The "Search elsewhere" tab links to them instead. Good AAS adverts can be pinned in watchlist.yaml.
+
 sources:
-- name: AAS Job Register
-  type: aas
-  group: Astronomy job boards
-  url: https://aas.org/jobregister
-  topics: [astro.general]
-  min_expected: 40
-  verified: 2026-12 — six category tables read from the live page (title, institution, location, posted, deadline)
 - name: Astronomical Society of India job register
   type: asi
   group: India
@@ -95,16 +92,6 @@ sources:
   country: GB
   min_expected: 1
   verified: no — job-link pattern known, these list pages not tested
-- name: Academic Positions, astrophysics
-  type: links
-  group: Europe
-  urls:
-  - https://academicpositions.com/jobs/field/astrophysics
-  - https://academicpositions.com/jobs/field/astronomy
-  href: /ad/[^/]+/\d{4}/[^/]+/\d+
-  org_from_href: /ad/([^/]+)/
-  min_expected: 1
-  verified: partly — link pattern used every day by Chrysalis; the astronomy pages follow it
 - name: ESO recruitment portal
   type: links
   group: Agencies & observatories
